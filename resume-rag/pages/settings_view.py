@@ -5,6 +5,7 @@ import os
 import streamlit as st
 from typing import List, Dict, Any
 from rag.vectorstore import clear_vector_store
+from utils.helpers import render_html
 
 def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_manager, current_api_key: str):
     st.markdown('<div class="ts-section-header"><div class="ts-section-title">⚙️ System Settings & Diagnostics</div></div>', unsafe_allow_html=True)
@@ -35,11 +36,7 @@ def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_man
 
     status_color = "#10b981" if (manual_key or env_key) else "#f43f5e"
     status_text = "API Key Active" if (manual_key or env_key) else "API Key Missing"
-    st.markdown(f"""
-    <div style="font-size:0.85rem; color:{status_color}; font-weight:600; margin-top:0.25rem;">
-        ● {status_text} ({key_source})
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(f'<div style="font-size:0.85rem; color:{status_color}; font-weight:600; margin-top:0.25rem;">● {status_text} ({key_source})</div>', unsafe_allow_html=True)
 
     st.markdown("---")
 
@@ -52,29 +49,32 @@ def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_man
     
     col_h1, col_h2, col_h3 = st.columns(3)
     with col_h1:
-        st.markdown(f"""
+        h1_html = f"""
         <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
             <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">SQLite Relational DB</p>
             <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">{db_size / 1024:.1f} KB</h3>
             <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Path: metadata.db</p>
         </div>
-        """, unsafe_allow_html=True)
+        """
+        render_html(h1_html)
     with col_h2:
-        st.markdown(f"""
+        h2_html = """
         <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
             <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">ChromaDB Vector Store</p>
             <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">Online</h3>
             <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Collection: resume_rag</p>
         </div>
-        """, unsafe_allow_html=True)
+        """
+        render_html(h2_html)
     with col_h3:
-        st.markdown(f"""
+        h3_html = f"""
         <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
             <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">Uploaded Resumes</p>
             <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">{uploads_count} Files</h3>
             <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Directory: uploads/</p>
         </div>
-        """, unsafe_allow_html=True)
+        """
+        render_html(h3_html)
 
     st.markdown("---")
 

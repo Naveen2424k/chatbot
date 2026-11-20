@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 from typing import List, Dict, Any
 from components.cards import render_candidate_card, render_empty_state
-from utils.helpers import export_candidates_csv
+from utils.helpers import export_candidates_csv, render_html
 from rag.parser import extract_text
 
 def render_library_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
@@ -115,11 +115,12 @@ def render_library_view(candidates: List[Dict[str, Any]], db_manager, api_key: s
 
             with col_d2:
                 st.markdown("#### Work History & Projects")
-                st.markdown(f"""
+                hist_html = f"""
                 <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem; font-size:0.9rem; line-height:1.6; color:#e2e8f0; max-height:280px; overflow-y:auto;">
                     {selected_cand.get('experience_details', 'No details recorded.')}
                 </div>
-                """, unsafe_allow_html=True)
+                """
+                render_html(hist_html)
 
             # Raw resume text preview
             with st.expander("📄 View Raw Resume Text Extracted"):

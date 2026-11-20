@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.express as px
 from typing import List, Dict, Any
 from components.cards import render_empty_state
-from utils.helpers import parse_jd_analysis_data
+from utils.helpers import parse_jd_analysis_data, render_html
 
 def render_comparison_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
     st.markdown('<div class="ts-section-header"><div class="ts-section-title">⚖️ Side-by-Side Candidate Comparison</div></div>', unsafe_allow_html=True)
@@ -89,7 +89,7 @@ def render_comparison_view(candidates: List[Dict[str, Any]], db_manager, api_key
     for idx, cand in enumerate(selected_cands):
         is_short = cand['id'] in shortlisted_ids
         with cols[idx]:
-            st.markdown(f"""
+            card_html = f"""
             <div style="background:#111827; border:1px solid #1f2937; border-radius:12px; padding:1.2rem; min-height:500px;">
                 <h4 style="color:#ffffff; margin:0 0 0.25rem 0;">{cand['name']}</h4>
                 <p style="font-size:0.8rem; color:#94a3b8; margin:0 0 0.75rem 0;">📧 {cand.get('email', 'N/A')}</p>
@@ -113,7 +113,8 @@ def render_comparison_view(candidates: List[Dict[str, Any]], db_manager, api_key
                 <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.25rem;"><strong>Summary</strong></p>
                 <p style="font-size:0.82rem; color:#94a3b8; line-height:1.4;">{cand.get('summary', 'N/A')[:180]}...</p>
             </div>
-            """, unsafe_allow_html=True)
+            """
+            render_html(card_html)
             
             btn_lbl = "⭐ Remove Shortlist" if is_short else "⭐ Shortlist"
             if st.button(btn_lbl, key=f"comp_sl_{cand['id']}", use_container_width=True):

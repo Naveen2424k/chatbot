@@ -4,8 +4,7 @@ Supports modern typography, glassmorphism, responsive cards, and clean dark/ligh
 """
 
 def get_custom_css() -> str:
-    return """
-    <style>
+    return """<style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
         /* Root CSS Variables */
@@ -43,31 +42,50 @@ def get_custom_css() -> str:
             background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
             border: 1px solid rgba(99, 102, 241, 0.25);
             border-radius: 18px;
-            padding: 1.75rem 2.25rem;
+            padding: 1.5rem 2rem;
             margin-bottom: 2rem;
             box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.5), 0 0 20px rgba(99, 102, 241, 0.1);
             display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
             align-items: center;
             justify-content: space-between;
+            width: 100%;
+            box-sizing: border-box;
             backdrop-filter: blur(12px);
         }
 
-        .ts-header h1 {
+        .ts-header-title-box {
+            flex: 1 1 350px;
+            min-width: 280px;
+        }
+
+        .ts-header-title {
             color: #ffffff !important;
             font-size: 2.1rem !important;
             font-weight: 800 !important;
             margin: 0 !important;
+            white-space: normal;
+            word-break: normal;
             letter-spacing: -0.03em;
             background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .ts-header p {
+        .ts-header-sub {
             color: #94a3b8 !important;
             font-size: 0.98rem !important;
             margin: 0.35rem 0 0 0 !important;
             font-weight: 400;
+        }
+
+        .ts-header-badges-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            flex-shrink: 0;
         }
 
         /* Pill Badge */
@@ -221,26 +239,6 @@ def get_custom_css() -> str:
             border-color: rgba(99, 102, 241, 0.5);
         }
 
-        /* Chat bubbles */
-        .chat-bubble-user {
-            background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
-            color: #ffffff;
-            border-radius: 16px 16px 4px 16px;
-            padding: 1rem 1.25rem;
-            margin-bottom: 0.75rem;
-            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.25);
-        }
-
-        .chat-bubble-assistant {
-            background: #1e293b;
-            color: #f1f5f9;
-            border: 1px solid #334155;
-            border-radius: 16px 16px 16px 4px;
-            padding: 1.2rem 1.4rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
         /* Quick prompt button chips */
         .stButton>button[kind="secondary"] {
             border-radius: 8px;
@@ -279,5 +277,4 @@ def get_custom_css() -> str:
             margin: 0 auto 1.5rem auto;
             line-height: 1.5;
         }
-    </style>
-    """
+    </style>"""

@@ -5,6 +5,7 @@ import streamlit as st
 from typing import List, Dict, Any
 from rag.retriever import get_rag_response
 from components.cards import render_empty_state
+from utils.helpers import render_html
 
 SUGGESTED_QUERIES = [
     "Find Python developers with 3+ years of experience.",
@@ -48,7 +49,7 @@ def render_chatbot_view(candidates: List[Dict[str, Any]], db_path: str, chroma_d
     chat_container = st.container(height=520)
     with chat_container:
         if not st.session_state.messages:
-            st.markdown("""
+            welcome_html = """
             <div style="background:#111827; border:1px solid #1f2937; border-radius:12px; padding:1.5rem; margin-bottom:1rem; color:#94a3b8;">
                 <h4 style="color:#f8fafc; margin-top:0;">👋 Welcome to TalentSync RAG Intelligence!</h4>
                 <p>I can help you analyze candidates across all stored resumes. Ask me to:</p>
@@ -58,7 +59,8 @@ def render_chatbot_view(candidates: List[Dict[str, Any]], db_path: str, chroma_d
                     <li>Synthesize candidate profiles against specific role requirements.</li>
                 </ul>
             </div>
-            """, unsafe_allow_html=True)
+            """
+            render_html(welcome_html)
 
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):

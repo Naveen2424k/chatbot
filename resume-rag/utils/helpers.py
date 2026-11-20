@@ -7,10 +7,16 @@ import re
 import ast
 import json
 import logging
+import textwrap
 from typing import List, Dict, Any, Tuple, Optional
 import pandas as pd
+import streamlit as st
 
 logger = logging.getLogger("Utils")
+
+def render_html(html_str: str):
+    """Renders HTML in Streamlit safely by stripping multiline indentation to prevent markdown code blocks."""
+    st.markdown(textwrap.dedent(html_str).strip(), unsafe_allow_html=True)
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc"}
 MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024  # 15 MB

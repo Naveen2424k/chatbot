@@ -6,7 +6,7 @@ import streamlit as st
 from typing import List, Dict, Any
 from rag.parser import extract_text, parse_resume_metadata
 from rag.vectorstore import add_resume_to_vector_store
-from utils.helpers import validate_resume_file, sanitize_filename, extract_name_from_filename
+from utils.helpers import validate_resume_file, sanitize_filename, extract_name_from_filename, render_html
 
 def render_upload_view(uploads_dir: str, chroma_dir: str, db_manager, api_key: str):
     st.markdown('<div class="ts-section-header"><div class="ts-section-title">📥 Ingest & Process Resumes</div></div>', unsafe_allow_html=True)
@@ -154,7 +154,7 @@ def render_upload_view(uploads_dir: str, chroma_dir: str, db_manager, api_key: s
             st.markdown("### Ingestion Summary")
             for res in processed_results:
                 badge_type = "ts-badge-success" if res["status"] == "Success" else ("ts-badge-warning" if res["status"] == "Skipped" else "ts-badge-danger")
-                st.markdown(f"""
+                card_html = f"""
                 <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center;">
                     <div>
                         <strong style="color:#f8fafc;">{res['file']}</strong>
@@ -164,7 +164,8 @@ def render_upload_view(uploads_dir: str, chroma_dir: str, db_manager, api_key: s
                     </div>
                     <span class="ts-badge {badge_type}">{res['status']}</span>
                 </div>
-                """, unsafe_allow_html=True)
+                """
+                render_html(card_html)
 
     st.markdown("---")
     # Processing history / audit logs

@@ -5,7 +5,7 @@ import streamlit as st
 import pandas as pd
 from typing import List, Dict, Any
 from components.cards import render_empty_state
-from utils.helpers import calculate_score_grade
+from utils.helpers import calculate_score_grade, render_html
 
 def render_ranking_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
     st.markdown('<div class="ts-section-header"><div class="ts-section-title">🏆 ATS Resume Ranking & Leaderboard</div></div>', unsafe_allow_html=True)
@@ -64,7 +64,7 @@ def render_ranking_view(candidates: List[Dict[str, Any]], db_manager, api_key: s
         medal = "🥇" if rank == 1 else ("🥈" if rank == 2 else ("🥉" if rank == 3 else f"#{rank}"))
 
         with st.container():
-            st.markdown(f"""
+            card_html = f"""
             <div style="background:#111827; border:1px solid #1f2937; border-left:4px solid {color}; border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:1rem;">
@@ -84,7 +84,8 @@ def render_ranking_view(candidates: List[Dict[str, Any]], db_manager, api_key: s
                     </div>
                 </div>
             </div>
-            """, unsafe_allow_html=True)
+            """
+            render_html(card_html)
             
             with st.expander(f"Inspect Ranking Factors for {row['name']}"):
                 col_ef1, col_ef2 = st.columns(2)

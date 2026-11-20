@@ -79,35 +79,23 @@ has_active_jd = os.path.exists(active_jd_path) or ('match_percentage' in pd.Data
 
 # ----------------- SIDEBAR NAVIGATION -----------------
 with st.sidebar:
-    st.markdown("""
-        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid #1e293b;">
-            <div style="background:linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); padding:0.55rem; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(99, 102, 241, 0.35);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6ZM18 18H6V17C6 15 10 13.9 12 13.9C14 13.9 18 15 18 17V18Z" fill="white"/>
-                </svg>
-            </div>
-            <div>
-                <span style="font-size:1.25rem; font-weight:800; color:#ffffff; letter-spacing:-0.5px; display:block;">TalentSync AI</span>
-                <span style="font-size:0.75rem; color:#94a3b8; font-weight:500;">Enterprise RAG Suite</span>
-            </div>
-        </div>
-    """, unsafe_allow_html=True)
+    st.markdown("""<div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid #1e293b;">
+<div style="background:linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); padding:0.55rem; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(99, 102, 241, 0.35);">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6ZM18 18H6V17C6 15 10 13.9 12 13.9C14 13.9 18 15 18 17V18Z" fill="white"/>
+</svg>
+</div>
+<div>
+<span style="font-size:1.25rem; font-weight:800; color:#ffffff; letter-spacing:-0.5px; display:block;">TalentSync AI</span>
+<span style="font-size:0.75rem; color:#94a3b8; font-weight:500;">Enterprise RAG Suite</span>
+</div>
+</div>""", unsafe_allow_html=True)
 
     # API Connection Indicator
     if api_key:
-        st.markdown("""
-            <div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.25); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.78rem; color:#34d399; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; font-weight:600;">
-                <span style="display:inline-block; width:6px; height:6px; background-color:#34d399; border-radius:50%; box-shadow:0 0 8px #34d399;"></span>
-                Gemini LLM Connected
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.25); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.78rem; color:#34d399; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; font-weight:600;"><span style="display:inline-block; width:6px; height:6px; background-color:#34d399; border-radius:50%; box-shadow:0 0 8px #34d399;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
     else:
-        st.markdown("""
-            <div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.25); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.78rem; color:#f87171; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; font-weight:600;">
-                <span style="display:inline-block; width:6px; height:6px; background-color:#f87171; border-radius:50%;"></span>
-                LLM Offline (Set API Key)
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.25); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.78rem; color:#f87171; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; font-weight:600;"><span style="display:inline-block; width:6px; height:6px; background-color:#f87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
 
     # 10 Professional Navigation Options
     nav_options = [
