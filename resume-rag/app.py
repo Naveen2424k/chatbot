@@ -14,16 +14,16 @@ from rag.retriever import get_rag_response
 # Import modular views and design components
 from styles.theme import get_custom_css
 from components.header import render_app_header
-from pages.dashboard_view import render_dashboard_view
-from pages.upload_view import render_upload_view
-from pages.library_view import render_library_view
-from pages.chatbot_view import render_chatbot_view
-from pages.search_view import render_search_view
-from pages.ranking_view import render_ranking_view
-from pages.matching_view import render_matching_view
-from pages.comparison_view import render_comparison_view
-from pages.analytics_view import render_analytics_view
-from pages.settings_view import render_settings_view
+from views.dashboard_view import render_dashboard_view
+from views.upload_view import render_upload_view
+from views.library_view import render_library_view
+from views.chatbot_view import render_chatbot_view
+from views.search_view import render_search_view
+from views.ranking_view import render_ranking_view
+from views.matching_view import render_matching_view
+from views.comparison_view import render_comparison_view
+from views.analytics_view import render_analytics_view
+from views.settings_view import render_settings_view
 
 # Load environment variables
 load_dotenv()
