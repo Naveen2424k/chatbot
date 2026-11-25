@@ -88,8 +88,8 @@ with st.sidebar:
 </svg>
 </div>
 <div>
-<span style="font-size:1.25rem; font-weight:800; color:#ffffff; letter-spacing:-0.5px; display:block;">TalentSync AI</span>
-<span style="font-size:0.75rem; color:#94a3b8; font-weight:500;">Enterprise RAG Suite</span>
+<span style="font-size:1.25rem; font-weight:800; color:var(--ts-text-main); letter-spacing:-0.5px; display:block;">TalentSync AI</span>
+<span style="font-size:0.75rem; color:var(--ts-text-muted); font-weight:500;">Enterprise RAG Suite</span>
 </div>
 </div>""", unsafe_allow_html=True)
 

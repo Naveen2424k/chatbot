@@ -15,20 +15,80 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             --ts-bg-card: #ffffff;
             --ts-bg-card-alt: #f1f5f9;
             --ts-bg-header: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-            --ts-border: #e2e8f0;
+            --ts-border: #cbd5e1;
             --ts-border-hover: #6366f1;
             --ts-text-main: #0f172a;
-            --ts-text-sub: #475569;
+            --ts-text-sub: #334155;
             --ts-text-muted: #64748b;
             --ts-pill-bg: #f1f5f9;
-            --ts-pill-text: #334155;
+            --ts-pill-text: #1e293b;
             --ts-pill-border: #cbd5e1;
             --ts-nav-hover: rgba(99, 102, 241, 0.08);
-            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.04) 100%);
+            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.05) 100%);
             --ts-nav-active-text: #4338ca;
             --ts-shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-            --ts-shadow-hover: 0 12px 24px -4px rgba(99, 102, 241, 0.15);
-            --ts-empty-bg: #f8fafc;
+            --ts-shadow-hover: 0 12px 24px -4px rgba(99, 102, 241, 0.18);
+            --ts-empty-bg: #f1f5f9;
+        """
+        light_overrides = """
+        /* Light Mode Contrast Overrides for Streamlit Native Dark-Base Widgets */
+        [data-testid="stAppViewContainer"], .stApp {
+            color-scheme: light !important;
+        }
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stCheckbox"] label p,
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li,
+        [data-testid="stMarkdownContainer"] h1,
+        [data-testid="stMarkdownContainer"] h2,
+        [data-testid="stMarkdownContainer"] h3,
+        [data-testid="stMarkdownContainer"] h4 {
+            color: var(--ts-text-main) !important;
+        }
+        /* Keep header text white inside the dark-indigo hero banner */
+        .ts-header, .ts-header * {
+            color: inherit;
+        }
+        [data-testid="stFileUploaderDropzone"] {
+            background: #ffffff !important;
+            border: 2px dashed #818cf8 !important;
+            color: #0f172a !important;
+        }
+        [data-testid="stFileUploaderDropzone"] span,
+        [data-testid="stFileUploaderDropzone"] small,
+        [data-testid="stFileUploaderDropzone"] div {
+            color: #334155 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] button {
+            background: #eef2ff !important;
+            color: #4338ca !important;
+            border: 1px solid #c7d2fe !important;
+        }
+        .stButton > button[kind="secondary"] {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .stButton > button[kind="secondary"]:hover {
+            border-color: #6366f1 !important;
+            color: #4338ca !important;
+            background: #eef2ff !important;
+        }
+        [data-testid="stAlert"] {
+            background-color: #fffbeb !important;
+            color: #78350f !important;
+            border: 1px solid #fde68a !important;
+        }
+        [data-testid="stAlert"] p {
+            color: #78350f !important;
+        }
+        [data-baseweb="select"] > div,
+        [data-baseweb="input"] > div,
+        [data-baseweb="textarea"] > div {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
         """
     else:
         tokens = """
@@ -45,12 +105,22 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             --ts-pill-bg: rgba(30, 41, 59, 0.85);
             --ts-pill-text: #e2e8f0;
             --ts-pill-border: rgba(71, 85, 105, 0.45);
-            --ts-nav-hover: rgba(99, 102, 241, 0.1);
-            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.22) 0%, rgba(79, 70, 229, 0.06) 100%);
+            --ts-nav-hover: rgba(99, 102, 241, 0.12);
+            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.24) 0%, rgba(79, 70, 229, 0.08) 100%);
             --ts-nav-active-text: #e0e7ff;
             --ts-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
             --ts-shadow-hover: 0 12px 28px -5px rgba(99, 102, 241, 0.25);
             --ts-empty-bg: rgba(17, 24, 39, 0.65);
+        """
+        light_overrides = """
+        [data-testid="stFileUploaderDropzone"] {
+            border: 2px dashed rgba(99, 102, 241, 0.45) !important;
+            background: rgba(99, 102, 241, 0.04) !important;
+        }
+        [data-testid="stFileUploaderDropzone"]:hover {
+            border-color: #6366f1 !important;
+            background: rgba(99, 102, 241, 0.08) !important;
+        }
         """
 
     return f"""<style>
@@ -74,6 +144,11 @@ def get_custom_css(theme_mode: str = "dark") -> str:
 
         code, pre {{
             font-family: 'JetBrains Mono', monospace !important;
+        }}
+
+        /* Top Streamlit Header Bar - Make transparent so it matches theme */
+        [data-testid="stHeader"] {{
+            background: transparent !important;
         }}
 
         /* Main container spacing & max width */
@@ -112,9 +187,10 @@ def get_custom_css(theme_mode: str = "dark") -> str:
 
         /* Transform Sidebar Radio into Sleek SaaS Nav Pills */
         [data-testid="stSidebar"] div[role="radiogroup"] {{
-            gap: 0.2rem !important;
+            gap: 0.22rem !important;
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label {{
+        [data-testid="stSidebar"] div[role="radiogroup"] > label,
+        [data-testid="stSidebar"] label[data-baseweb="radio"] {{
             width: 100% !important;
             padding: 0.55rem 0.85rem !important;
             border-radius: 10px !important;
@@ -123,25 +199,26 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             border: 1px solid transparent !important;
             transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{
+        /* Hide native BaseWeb radio circle in sidebar */
+        [data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child {{
             display: none !important;
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label p {{
+        [data-testid="stSidebar"] div[role="radiogroup"] label p {{
             font-size: 0.9rem !important;
             font-weight: 500 !important;
             color: var(--ts-text-sub) !important;
             margin: 0 !important;
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:hover {{
             background: var(--ts-nav-hover) !important;
             transform: translateX(3px);
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {{
             background: var(--ts-nav-active-bg) !important;
             border: 1px solid rgba(99, 102, 241, 0.35) !important;
             box-shadow: inset 3px 0 0 #6366f1 !important;
         }}
-        [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {{
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) p {{
             color: var(--ts-nav-active-text) !important;
             font-weight: 700 !important;
         }}
@@ -153,7 +230,7 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             border-radius: 18px;
             padding: 1.5rem 2rem;
             margin-bottom: 1.75rem;
-            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.45), 0 0 24px rgba(99, 102, 241, 0.12);
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35), 0 0 24px rgba(99, 102, 241, 0.12);
             display: flex;
             flex-wrap: wrap;
             gap: 1.25rem;
@@ -176,24 +253,24 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             white-space: nowrap;
         }}
         .ts-badge-primary {{
-            background: rgba(99, 102, 241, 0.16);
-            color: #a5b4fc;
-            border: 1px solid rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.18);
+            color: #c7d2fe;
+            border: 1px solid rgba(99, 102, 241, 0.4);
         }}
         .ts-badge-success {{
-            background: rgba(16, 185, 129, 0.16);
+            background: rgba(16, 185, 129, 0.18);
             color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            border: 1px solid rgba(16, 185, 129, 0.4);
         }}
         .ts-badge-warning {{
-            background: rgba(245, 158, 11, 0.16);
+            background: rgba(245, 158, 11, 0.18);
             color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            border: 1px solid rgba(245, 158, 11, 0.4);
         }}
         .ts-badge-danger {{
-            background: rgba(244, 63, 94, 0.16);
+            background: rgba(244, 63, 94, 0.18);
             color: #fda4af;
-            border: 1px solid rgba(244, 63, 94, 0.35);
+            border: 1px solid rgba(244, 63, 94, 0.4);
         }}
 
         /* KPI Metric Cards */
@@ -220,7 +297,7 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             right: 0;
             height: 3px;
             background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
-            opacity: 0.75;
+            opacity: 0.8;
         }}
         .ts-metric-top {{
             display: flex;
@@ -367,6 +444,7 @@ def get_custom_css(theme_mode: str = "dark") -> str:
         }}
         .stButton > button[kind="primary"] {{
             background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+            color: #ffffff !important;
             border: none !important;
             box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
         }}
@@ -376,15 +454,9 @@ def get_custom_css(theme_mode: str = "dark") -> str:
         }}
 
         [data-testid="stFileUploaderDropzone"] {{
-            border: 2px dashed rgba(99, 102, 241, 0.45) !important;
             border-radius: 14px !important;
-            background: rgba(99, 102, 241, 0.04) !important;
             padding: 1.25rem !important;
             transition: all 0.2s ease !important;
-        }}
-        [data-testid="stFileUploaderDropzone"]:hover {{
-            border-color: #6366f1 !important;
-            background: rgba(99, 102, 241, 0.08) !important;
         }}
 
         [data-testid="stExpander"] {{
@@ -397,4 +469,6 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             border-radius: 8px 8px 0 0 !important;
             font-weight: 600 !important;
         }}
+
+        {light_overrides}
     </style>"""
