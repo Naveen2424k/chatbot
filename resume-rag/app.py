@@ -126,18 +126,19 @@ with st.sidebar:
         "Settings": "⚙️"
     }
 
-    st.markdown("<p style='font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;'>MAIN NAVIGATION</p>", unsafe_allow_html=True)
-    
-    current_idx = nav_options.index(st.session_state.nav_selection) if st.session_state.nav_selection in nav_options else 0
-    selected_nav = st.radio(
-        "Navigation",
-        options=nav_options,
-        index=current_idx,
-        format_func=lambda x: f"{icons.get(x, '•')}  {x}",
-        label_visibility="collapsed",
-        key="main_nav_radio"
-    )
-    st.session_state.nav_selection = selected_nav
+    st.markdown("<p style='font-size:0.75rem; font-weight:700; color:var(--ts-text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;'>MAIN NAVIGATION</p>", unsafe_allow_html=True)
+
+    for option in nav_options:
+        is_active = st.session_state.nav_selection == option
+        btn_label = f"{icons.get(option, '•')}  {option}"
+        if st.button(
+            btn_label,
+            key=f"nav_btn_{option}",
+            type="primary" if is_active else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state.nav_selection = option
+            st.rerun()
 
     st.markdown("---")
     

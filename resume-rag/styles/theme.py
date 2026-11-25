@@ -216,6 +216,22 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             background-color: var(--ts-bg-sidebar) !important;
             border-right: 1px solid var(--ts-border) !important;
         }}
+        [data-testid="stSidebar"] .stButton > button {{
+            justify-content: flex-start !important;
+            text-align: left !important;
+            padding: 0.52rem 0.85rem !important;
+            font-size: 0.88rem !important;
+        }}
+        [data-testid="stSidebar"] .stButton > button[kind="secondary"] {{
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            box-shadow: none !important;
+        }}
+        [data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {{
+            background: var(--ts-nav-hover) !important;
+            border-color: rgba(99, 102, 241, 0.25) !important;
+            transform: translateX(3px);
+        }}
 
         /* Transform Sidebar Radio into Sleek SaaS Nav Pills */
         [data-testid="stSidebar"] div[role="radiogroup"] {{
