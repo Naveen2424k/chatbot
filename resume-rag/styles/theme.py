@@ -31,32 +31,50 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             --ts-empty-bg: #f1f5f9;
         """
         light_overrides = """
-        /* Light Mode Contrast Overrides for Streamlit Native Dark-Base Widgets */
+        /* Light Mode: Force high-contrast dark slate text across all Streamlit Emotion widgets */
         [data-testid="stAppViewContainer"], .stApp {
             color-scheme: light !important;
-        }
-        [data-testid="stWidgetLabel"] p,
-        [data-testid="stCheckbox"] label p,
-        [data-testid="stMarkdownContainer"] p,
-        [data-testid="stMarkdownContainer"] li,
-        [data-testid="stMarkdownContainer"] h1,
-        [data-testid="stMarkdownContainer"] h2,
-        [data-testid="stMarkdownContainer"] h3,
-        [data-testid="stMarkdownContainer"] h4 {
-            color: var(--ts-text-main) !important;
-        }
-        /* Keep header text white inside the dark-indigo hero banner */
-        .ts-header, .ts-header * {
-            color: inherit;
-        }
-        [data-testid="stFileUploaderDropzone"] {
-            background: #ffffff !important;
-            border: 2px dashed #818cf8 !important;
             color: #0f172a !important;
         }
-        [data-testid="stFileUploaderDropzone"] span,
-        [data-testid="stFileUploaderDropzone"] small,
-        [data-testid="stFileUploaderDropzone"] div {
+        /* Global text reset for Light Mode main area & sidebar */
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] span,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] *,
+        [data-testid="stMainBlockContainer"] p,
+        [data-testid="stMainBlockContainer"] span,
+        [data-testid="stMainBlockContainer"] label,
+        [data-testid="stMainBlockContainer"] small,
+        [data-testid="stMainBlockContainer"] li,
+        [data-testid="stMainBlockContainer"] h1,
+        [data-testid="stMainBlockContainer"] h2,
+        [data-testid="stMainBlockContainer"] h3,
+        [data-testid="stMainBlockContainer"] h4,
+        [data-testid="stWidgetLabel"] * {
+            color: #0f172a !important;
+        }
+        /* Preserve intentional white / colored text on dark-indigo hero header, primary buttons, avatars & badges */
+        .ts-header, .ts-header * {
+            color: #f8fafc !important;
+        }
+        .ts-header .ts-badge-primary { color: #c7d2fe !important; }
+        .ts-header .ts-badge-success { color: #6ee7b7 !important; }
+        .ts-header .ts-badge-warning { color: #fcd34d !important; }
+        .ts-header .ts-badge-danger { color: #fda4af !important; }
+        .ts-avatar, .ts-avatar * {
+            color: #ffffff !important;
+        }
+        .stButton > button[kind="primary"],
+        .stButton > button[kind="primary"] * {
+            color: #ffffff !important;
+        }
+        /* File Uploader Dropzone in Light Mode */
+        [data-testid="stFileUploaderDropzone"] {
+            background: #ffffff !important;
+            border: 2px dashed #6366f1 !important;
+            color: #0f172a !important;
+        }
+        [data-testid="stFileUploaderDropzone"] * {
             color: #334155 !important;
         }
         [data-testid="stFileUploaderDropzone"] button {
@@ -64,27 +82,41 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             color: #4338ca !important;
             border: 1px solid #c7d2fe !important;
         }
-        .stButton > button[kind="secondary"] {
+        [data-testid="stFileUploaderDropzone"] button * {
+            color: #4338ca !important;
+        }
+        /* Secondary & Download Buttons in Light Mode */
+        .stButton > button[kind="secondary"],
+        .stDownloadButton > button {
             background: #ffffff !important;
             color: #0f172a !important;
             border: 1px solid #cbd5e1 !important;
         }
+        .stButton > button[kind="secondary"] *,
+        .stDownloadButton > button * {
+            color: #0f172a !important;
+        }
         .stButton > button[kind="secondary"]:hover {
             border-color: #6366f1 !important;
-            color: #4338ca !important;
             background: #eef2ff !important;
         }
+        .stButton > button[kind="secondary"]:hover * {
+            color: #4338ca !important;
+        }
+        /* Alerts (Warning, Info, Success, Error) in Light Mode */
         [data-testid="stAlert"] {
-            background-color: #fffbeb !important;
-            color: #78350f !important;
-            border: 1px solid #fde68a !important;
+            background-color: #fef3c7 !important;
+            border: 1px solid #f59e0b !important;
         }
-        [data-testid="stAlert"] p {
+        [data-testid="stAlert"] * {
             color: #78350f !important;
         }
+        /* Inputs, Selectboxes, Textareas in Light Mode */
         [data-baseweb="select"] > div,
         [data-baseweb="input"] > div,
-        [data-baseweb="textarea"] > div {
+        [data-baseweb="textarea"] > div,
+        [data-baseweb="input"] input,
+        [data-baseweb="textarea"] textarea {
             background-color: #ffffff !important;
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
@@ -200,7 +232,9 @@ def get_custom_css(theme_mode: str = "dark") -> str:
             transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
         }}
         /* Hide native BaseWeb radio circle in sidebar */
-        [data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child {{
+        [data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child,
+        [data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-of-type,
+        [data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] {{
             display: none !important;
         }}
         [data-testid="stSidebar"] div[role="radiogroup"] label p {{
