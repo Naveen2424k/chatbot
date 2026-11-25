@@ -80,11 +80,11 @@ def get_custom_css(theme_mode: str = "light") -> str:
             --ts-sidebar-width: 260px;
             --ts-top-offset: 18px;
             --ts-main-px: 28px;
-            --ts-section-gap: 18px;
-            --ts-topbar-height: 62px;
-            --ts-hero-height: 196px;
-            --ts-nav-item-height: 44px;
-            --ts-nav-item-gap: 5px;
+            --ts-section-gap: 16px;
+            --ts-topbar-height: 60px;
+            --ts-hero-height: 192px;
+            --ts-nav-item-height: 40px;
+            --ts-nav-item-gap: 4px;
             --ts-radius-sm: 8px;
             --ts-radius-md: 12px;
             --ts-radius-lg: 14px;
@@ -136,6 +136,12 @@ def get_custom_css(theme_mode: str = "light") -> str:
         [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],
         [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
             gap: var(--ts-section-gap) !important;
+        }
+        [data-testid="stElementContainer"]:has(style) {
+            display: none !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         /* Custom Thin Scrollbars */
