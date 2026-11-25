@@ -4,7 +4,7 @@ View 4: AI Resume Chatbot with conversational RAG, prompt suggestions, and citat
 import streamlit as st
 from typing import List, Dict, Any
 from rag.retriever import get_rag_response
-from components.cards import render_empty_state
+from components.cards import render_empty_state, get_lucide_icon
 from utils.helpers import render_html
 
 SUGGESTED_QUERIES = [
@@ -16,16 +16,16 @@ SUGGESTED_QUERIES = [
 ]
 
 def render_chatbot_view(candidates: List[Dict[str, Any]], db_path: str, chroma_dir: str, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">💬 AI Resume RAG Assistant</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("bot")}</span> AI Resume RAG Assistant</div></div>', unsafe_allow_html=True)
     st.markdown("Ask deep questions about candidate profiles, qualifications, and project experience. The conversational RAG engine retrieves dense vector chunks from **ChromaDB** and candidate metadata from **SQLite**, synthesized by **Gemini 2.5 Flash**.")
 
     if not api_key:
-        st.error("⚠️ Gemini API Key is missing. Please enter your API key in Settings or add GOOGLE_API_KEY to your environment.")
+        st.warning("Gemini API Key is missing. Please enter your API key in Settings or add GOOGLE_API_KEY to your environment.")
         return
 
     if not candidates:
         render_empty_state(
-            icon="🤖",
+            icon="bot",
             title="No Resume Documents to Query",
             description="The vector store has no indexed resumes. Upload resumes first to chat with candidate data."
         )

@@ -4,16 +4,16 @@ View 6: ATS Resume Ranking and Candidate Leaderboard.
 import streamlit as st
 import pandas as pd
 from typing import List, Dict, Any
-from components.cards import render_empty_state
+from components.cards import render_empty_state, get_lucide_icon
 from utils.helpers import calculate_score_grade, render_html
 
 def render_ranking_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">🏆 ATS Resume Ranking & Leaderboard</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("award")}</span> ATS Resume Ranking & Leaderboard</div></div>', unsafe_allow_html=True)
     st.markdown("Automated Applicant Tracking System (ATS) rankings evaluating resume completeness, technical depth, formatting clarity, and role alignment.")
 
     if not candidates:
         render_empty_state(
-            icon="🏆",
+            icon="award",
             title="Leaderboard Empty",
             description="Ingest resumes in 'Upload Resumes' to populate the ATS rankings."
         )

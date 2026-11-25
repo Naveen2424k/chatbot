@@ -5,16 +5,16 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from typing import List, Dict, Any
-from components.cards import render_empty_state
+from components.cards import render_empty_state, get_lucide_icon
 from utils.helpers import parse_jd_analysis_data, render_html
 
 def render_comparison_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">⚖️ Side-by-Side Candidate Comparison</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("scale")}</span> Side-by-Side Candidate Comparison</div></div>', unsafe_allow_html=True)
     st.markdown("Select 2 to 4 candidates to benchmark their qualifications, technical skills, ATS scores, and fit side-by-side.")
 
     if len(candidates) < 2:
         render_empty_state(
-            icon="⚖️",
+            icon="scale",
             title="Need at Least 2 Candidates",
             description="Comparison requires at least 2 candidates in the database. Ingest more resumes in 'Upload Resumes'."
         )

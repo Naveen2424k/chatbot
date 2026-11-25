@@ -4,15 +4,15 @@ View 5: Multi-Faceted Candidate Search and Filtering.
 import streamlit as st
 import pandas as pd
 from typing import List, Dict, Any
-from components.cards import render_candidate_card, render_empty_state
+from components.cards import render_candidate_card, render_empty_state, get_lucide_icon
 from utils.helpers import get_unique_skills
 
 def render_search_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">🔍 Multi-Faceted Candidate Search</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("search")}</span> Multi-Faceted Candidate Search</div></div>', unsafe_allow_html=True)
 
     if not candidates:
         render_empty_state(
-            icon="🔍",
+            icon="search",
             title="No Candidates Found",
             description="Ingest resumes in the 'Upload Resumes' section to enable candidate search."
         )

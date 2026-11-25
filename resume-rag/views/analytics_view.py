@@ -5,16 +5,16 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from typing import List, Dict, Any
-from components.cards import render_empty_state, render_metric_card
+from components.cards import render_empty_state, render_metric_card, get_lucide_icon
 from utils.helpers import get_unique_skills, parse_jd_analysis_data
 
 def render_analytics_view(candidates: List[Dict[str, Any]], db_manager, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">📈 Recruitment Pipeline Analytics</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("chart")}</span> Recruitment Pipeline Analytics</div></div>', unsafe_allow_html=True)
     st.markdown("Visual analytics and quantitative metrics computed dynamically from candidate resumes stored in SQLite and ChromaDB.")
 
     if not candidates:
         render_empty_state(
-            icon="📈",
+            icon="chart",
             title="Analytics Unavailable",
             description="No candidate data found. Please upload resumes to generate real-time analytics."
         )

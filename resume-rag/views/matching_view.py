@@ -9,18 +9,18 @@ from typing import List, Dict, Any
 from rag.parser import extract_text
 from rag.ranker import match_resume_to_jd
 from utils.helpers import parse_jd_analysis_data
-from components.cards import render_empty_state
+from components.cards import render_empty_state, get_lucide_icon
 
 def render_matching_view(candidates: List[Dict[str, Any]], uploads_dir: str, db_manager, api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">🎯 Job Description (JD) Matching & Alignment</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ts-section-header"><div class="ts-section-title"><span style="color:#6C4BF4;">{get_lucide_icon("target")}</span> Job Description (JD) Matching &amp; Alignment</div></div>', unsafe_allow_html=True)
     st.markdown("Compare candidate profiles against an active Job Description using **Gemini 2.5 Flash**. Identifies technical strengths, missing qualification gaps, and calculates ATS fit percentages.")
 
     if not api_key:
-        st.warning("⚠️ Google Gemini API Key required for JD Matching. Configure in Settings or .env.")
+        st.warning("Google Gemini API Key required for JD Matching. Configure in Settings or .env.")
 
     if not candidates:
         render_empty_state(
-            icon="📋",
+            icon="target",
             title="No Candidates to Match",
             description="Ingest resumes in 'Upload Resumes' before running JD matching."
         )

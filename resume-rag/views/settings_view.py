@@ -8,7 +8,13 @@ from rag.vectorstore import clear_vector_store
 from utils.helpers import render_html
 
 def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_manager, current_api_key: str):
-    st.markdown('<div class="ts-section-header"><div class="ts-section-title">⚙️ System Settings & Diagnostics</div></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="ts-section-header"><div class="ts-section-title">'
+        '<span style="color:#6C4BF4; display:inline-flex; align-items:center;">'
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+        '</span> System Settings &amp; Diagnostics</div></div>',
+        unsafe_allow_html=True,
+    )
 
     # 1. API Configuration
     st.markdown("### 1. Google Gemini API Configuration")

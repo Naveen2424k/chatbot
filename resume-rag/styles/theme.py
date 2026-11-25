@@ -1,7 +1,6 @@
 """
-Centralized Enterprise SaaS Design System for TalentSync AI.
-Implements the #6C4BF4 / #1C1B3B / #F7F8FC design tokens, Lucide-style SVG sidebar icons,
-responsive cards, compact top bar, hero banner, and clean Streamlit widget overrides.
+Centralized Enterprise SaaS Design System & Layout Spacing Tokens for TalentSync AI.
+All layout dimensions, padding, gaps, colors, and Lucide SVG sidebar icons are defined here.
 """
 
 _LUCIDE_ICONS = {
@@ -29,8 +28,9 @@ def _build_sidebar_icon_css() -> str:
     for label, svg in _LUCIDE_ICONS.items():
         muted_uri = _svg_data_uri(svg, "#A5B4FC")
         active_uri = _svg_data_uri(svg, "#FFFFFF")
+        key_cls = f"st-key-nav_btn_{label.replace(' ', '_')}"
         rules.append(f"""
-        [data-testid="stSidebar"] .st-key-nav_btn_{label.replace(' ', '_')} button::before {{
+        [data-testid="stSidebar"] .{key_cls} button::before {{
             content: "";
             display: inline-block;
             width: 17px;
@@ -42,8 +42,8 @@ def _build_sidebar_icon_css() -> str:
             background-repeat: no-repeat;
             background-position: center;
         }}
-        [data-testid="stSidebar"] .st-key-nav_btn_{label.replace(' ', '_')} button[kind="primary"]::before,
-        [data-testid="stSidebar"] .st-key-nav_btn_{label.replace(' ', '_')} button:hover::before {{
+        [data-testid="stSidebar"] .{key_cls} button[kind="primary"]::before,
+        [data-testid="stSidebar"] .{key_cls} button:hover::before {{
             background-image: url("{active_uri}");
         }}
         """)
@@ -56,6 +56,7 @@ def get_custom_css(theme_mode: str = "light") -> str:
     css = """<style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
+        /* ==================== CENTRALIZED DESIGN & SPACING TOKENS ==================== */
         :root {
             --ts-primary: #6C4BF4;
             --ts-secondary: #4F46E5;
@@ -74,8 +75,20 @@ def get_custom_css(theme_mode: str = "light") -> str:
             --ts-pill-bg: #EEF2FF;
             --ts-pill-text: #4338CA;
             --ts-pill-border: #C7D2FE;
+
+            /* Layout & Spacing Tokens */
+            --ts-sidebar-width: 260px;
+            --ts-top-offset: 18px;
+            --ts-main-px: 28px;
+            --ts-section-gap: 18px;
+            --ts-topbar-height: 62px;
+            --ts-hero-height: 196px;
+            --ts-nav-item-height: 44px;
+            --ts-nav-item-gap: 5px;
+            --ts-radius-sm: 8px;
+            --ts-radius-md: 12px;
+            --ts-radius-lg: 14px;
             --ts-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-            --ts-shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
             --ts-shadow-hover: 0 10px 24px -4px rgba(108, 75, 244, 0.14);
         }
 
@@ -83,28 +96,46 @@ def get_custom_css(theme_mode: str = "light") -> str:
             font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
             background-color: var(--ts-bg-app) !important;
             color: var(--ts-text-main) !important;
+            overflow-x: hidden !important;
         }
 
         code, pre {
             font-family: 'JetBrains Mono', monospace !important;
         }
 
-        /* Clean up Streamlit Top Chrome */
+        /* ==================== REMOVE STREAMLIT TOP CHROME & DEFAULT PADDING ==================== */
         [data-testid="stHeader"] {
+            height: 0px !important;
+            min-height: 0px !important;
+            padding: 0 !important;
             background: transparent !important;
-            height: 2.2rem !important;
         }
-        #MainMenu { visibility: hidden; }
-        footer { visibility: hidden; }
-        [data-testid="stAppDeployButton"] { display: none; }
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"],
+        [data-testid="stAppDeployButton"],
+        #MainMenu,
+        footer {
+            display: none !important;
+            visibility: hidden !important;
+        }
 
-        /* Main Container */
-        .main .block-container {
-            padding-top: 0.75rem !important;
-            padding-bottom: 2.5rem !important;
-            padding-left: 2rem !important;
-            padding-right: 2rem !important;
-            max-width: 1440px !important;
+        /* Main Content Container: 18px top, 28px horizontal, full width */
+        [data-testid="stMainBlockContainer"],
+        .main .block-container,
+        .block-container {
+            padding-top: var(--ts-top-offset) !important;
+            padding-bottom: 1.5rem !important;
+            padding-left: var(--ts-main-px) !important;
+            padding-right: var(--ts-main-px) !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],
+        [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
+            gap: var(--ts-section-gap) !important;
         }
 
         /* Custom Thin Scrollbars */
@@ -113,37 +144,66 @@ def get_custom_css(theme_mode: str = "light") -> str:
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(108, 75, 244, 0.55); }
 
-        /* ==================== DARK NAVY-PURPLE SIDEBAR (#1C1B3B) ==================== */
+        /* ==================== DARK NAVY-PURPLE SIDEBAR (260px) ==================== */
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #1C1B3B 0%, #161532 100%) !important;
             border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-            min-width: 260px !important;
-            max-width: 270px !important;
+            width: var(--ts-sidebar-width) !important;
+            min-width: var(--ts-sidebar-width) !important;
+            max-width: var(--ts-sidebar-width) !important;
         }
-        [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
-            padding-top: 1.15rem !important;
-            padding-left: 0.9rem !important;
-            padding-right: 0.9rem !important;
+        [data-testid="stSidebarHeader"] {
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 12px 14px 0 14px !important;
+            margin: 0 !important;
+        }
+        [data-testid="stSidebarUserContent"],
+        [data-testid="stSidebarContent"] {
+            padding-top: 8px !important;
+            padding-bottom: 14px !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+            gap: var(--ts-nav-item-gap) !important;
         }
         [data-testid="stSidebar"] hr {
             border-color: rgba(255, 255, 255, 0.1) !important;
-            margin: 0.85rem 0 !important;
+            margin: 8px 0 !important;
         }
 
-        /* Sidebar Navigation Buttons */
+        /* Sidebar Navigation Buttons: 44px height, 5px gap, strictly LEFT aligned */
         [data-testid="stSidebar"] .stButton {
-            margin-bottom: 0.15rem !important;
+            margin: 0 !important;
+            width: 100% !important;
         }
         [data-testid="stSidebar"] .stButton > button {
             width: 100% !important;
+            height: var(--ts-nav-item-height) !important;
+            min-height: var(--ts-nav-item-height) !important;
+            max-height: var(--ts-nav-item-height) !important;
+            display: flex !important;
+            align-items: center !important;
             justify-content: flex-start !important;
             text-align: left !important;
-            padding: 0.55rem 0.85rem !important;
+            padding: 0 12px !important;
             border-radius: 10px !important;
             font-size: 0.875rem !important;
             font-weight: 500 !important;
-            min-height: 38px !important;
             transition: all 0.16s ease !important;
+        }
+        [data-testid="stSidebar"] .stButton > button > div {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            text-align: left !important;
+            width: 100% !important;
+        }
+        [data-testid="stSidebar"] .stButton > button > div p {
+            margin: 0 !important;
+            text-align: left !important;
+            white-space: nowrap !important;
         }
         [data-testid="stSidebar"] .stButton > button[kind="secondary"] {
             background: transparent !important;
@@ -167,30 +227,33 @@ def get_custom_css(theme_mode: str = "light") -> str:
             color: #FFFFFF !important;
             border: 1px solid rgba(255, 255, 255, 0.15) !important;
             font-weight: 600 !important;
-            box-shadow: 0 4px 14px rgba(108, 75, 244, 0.4) !important;
+            box-shadow: 0 4px 12px rgba(108, 75, 244, 0.35) !important;
         }
         [data-testid="stSidebar"] .stButton > button[kind="primary"] * {
             color: #FFFFFF !important;
         }
 
-        /* ==================== TOP NAVIGATION BAR ==================== */
+        /* ==================== COMPACT TOP NAVIGATION BAR (62px) ==================== */
         .ts-topbar {
             background: #FFFFFF;
             border: 1px solid var(--ts-border);
-            border-radius: 12px;
-            padding: 0.7rem 1.25rem;
-            margin-bottom: 1.1rem;
+            border-radius: var(--ts-radius-md);
+            height: var(--ts-topbar-height);
+            min-height: var(--ts-topbar-height);
+            padding: 0 1.25rem;
+            margin: 0;
             box-shadow: var(--ts-shadow-sm);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            flex-wrap: wrap;
+            box-sizing: border-box;
         }
         .ts-topbar-left {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            min-width: 0;
         }
         .ts-topbar-icon {
             width: 34px;
@@ -204,13 +267,13 @@ def get_custom_css(theme_mode: str = "light") -> str:
             flex-shrink: 0;
         }
         .ts-topbar-title {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 700;
             color: #111827;
             line-height: 1.2;
         }
         .ts-topbar-breadcrumb {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: #64748B;
             margin-top: 0.1rem;
             display: flex;
@@ -220,7 +283,8 @@ def get_custom_css(theme_mode: str = "light") -> str:
         .ts-topbar-right {
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            gap: 0.75rem;
+            flex-shrink: 0;
         }
         .ts-notif-btn {
             position: relative;
@@ -248,7 +312,7 @@ def get_custom_css(theme_mode: str = "light") -> str:
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.25rem 0.65rem 0.25rem 0.3rem;
+            padding: 0.22rem 0.7rem 0.22rem 0.28rem;
             border-radius: 9999px;
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
@@ -266,19 +330,21 @@ def get_custom_css(theme_mode: str = "light") -> str:
             justify-content: center;
         }
 
-        /* ==================== HERO BANNER ==================== */
+        /* ==================== COMPACT HERO BANNER (190-210px) ==================== */
         .ts-hero {
             background: linear-gradient(125deg, #24195E 0%, #3E2899 52%, #6C4BF4 100%);
-            border-radius: 14px;
-            padding: 1.45rem 1.85rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.38);
+            border-radius: var(--ts-radius-lg);
+            min-height: var(--ts-hero-height);
+            padding: 1.2rem 1.75rem;
+            margin: 0;
+            box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.35);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.5rem;
+            gap: 1.25rem;
             position: relative;
             overflow: hidden;
+            box-sizing: border-box;
         }
         .ts-hero-content {
             flex: 1 1 420px;
@@ -288,8 +354,8 @@ def get_custom_css(theme_mode: str = "light") -> str:
         .ts-hero-tag-row {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
-            margin-bottom: 0.5rem;
+            gap: 0.6rem;
+            margin-bottom: 0.35rem;
             flex-wrap: wrap;
         }
         .ts-hero-pill-tag {
@@ -297,7 +363,7 @@ def get_custom_css(theme_mode: str = "light") -> str:
             color: #FFFFFF;
             font-size: 0.68rem;
             font-weight: 700;
-            padding: 0.2rem 0.6rem;
+            padding: 0.18rem 0.55rem;
             border-radius: 9999px;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -305,27 +371,28 @@ def get_custom_css(theme_mode: str = "light") -> str:
         }
         .ts-hero-sub-tag {
             color: #DDD6FE;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 500;
         }
         .ts-hero-title {
             color: #FFFFFF !important;
-            font-size: 1.75rem !important;
+            font-size: 1.7rem !important;
             font-weight: 800 !important;
             margin: 0 !important;
-            line-height: 1.2 !important;
+            line-height: 1.18 !important;
             letter-spacing: -0.025em;
         }
         .ts-hero-desc {
             color: #E0E7FF !important;
             font-size: 0.88rem !important;
-            margin: 0.35rem 0 0.85rem 0 !important;
+            margin: 0.25rem 0 0.65rem 0 !important;
             font-weight: 400;
+            line-height: 1.4;
         }
         .ts-hero-badges {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
         .ts-hero-art {
@@ -340,9 +407,9 @@ def get_custom_css(theme_mode: str = "light") -> str:
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            padding: 0.32rem 0.78rem;
+            padding: 0.28rem 0.72rem;
             border-radius: 9999px;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -382,13 +449,13 @@ def get_custom_css(theme_mode: str = "light") -> str:
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 0.85rem;
-            margin-bottom: 1.5rem;
+            margin: 0;
         }
         .ts-step-card {
             background: #FFFFFF;
             border: 1px solid var(--ts-border);
-            border-radius: 12px;
-            padding: 0.9rem 1rem;
+            border-radius: var(--ts-radius-md);
+            padding: 0.85rem 1rem;
             box-shadow: var(--ts-shadow-sm);
             display: flex;
             align-items: center;
@@ -401,9 +468,9 @@ def get_custom_css(theme_mode: str = "light") -> str:
             transform: translateY(-2px);
         }
         .ts-step-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             background: #EEF2FF;
             color: #6C4BF4;
             display: flex;
@@ -412,15 +479,15 @@ def get_custom_css(theme_mode: str = "light") -> str:
             flex-shrink: 0;
         }
         .ts-step-title {
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: #111827;
             line-height: 1.25;
         }
         .ts-step-desc {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #64748B;
-            margin-top: 0.15rem;
+            margin-top: 0.12rem;
             line-height: 1.3;
         }
 
@@ -428,8 +495,8 @@ def get_custom_css(theme_mode: str = "light") -> str:
         .ts-metric-card {
             background: var(--ts-bg-card);
             border: 1px solid var(--ts-border);
-            border-radius: 14px;
-            padding: 1.25rem 1.35rem;
+            border-radius: var(--ts-radius-md);
+            padding: 1.1rem 1.25rem;
             box-shadow: var(--ts-shadow-sm);
             transition: all 0.2s ease;
             position: relative;
@@ -451,38 +518,37 @@ def get_custom_css(theme_mode: str = "light") -> str:
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
         .ts-metric-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: #EEF2FF;
             color: #6C4BF4;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
         }
         .ts-metric-value {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--ts-text-main);
             line-height: 1.1;
             font-feature-settings: "tnum";
         }
         .ts-metric-title {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--ts-text-muted);
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            margin-top: 0.35rem;
+            margin-top: 0.3rem;
         }
         .ts-metric-subtext {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--ts-text-muted);
-            margin-top: 0.25rem;
+            margin-top: 0.2rem;
         }
 
         /* ==================== SECTION HEADERS & CARDS ==================== */
@@ -490,34 +556,33 @@ def get_custom_css(theme_mode: str = "light") -> str:
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 0.25rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.6rem;
+            margin: 0 0 0.5rem 0;
+            padding-bottom: 0.5rem;
             border-bottom: 1px solid var(--ts-border);
         }
         .ts-section-title {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--ts-text-main);
             letter-spacing: -0.015em;
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
         }
         .ts-panel-card {
             background: #FFFFFF;
             border: 1px solid var(--ts-border);
-            border-radius: 12px;
-            padding: 1.15rem 1.25rem;
+            border-radius: var(--ts-radius-md);
+            padding: 1rem 1.15rem;
             box-shadow: var(--ts-shadow-sm);
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.65rem;
         }
         .ts-candidate-card {
             background: #FFFFFF;
             border: 1px solid var(--ts-border);
-            border-radius: 14px;
-            padding: 1.25rem 1.35rem;
-            margin-bottom: 1rem;
+            border-radius: var(--ts-radius-lg);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 0.85rem;
             box-shadow: var(--ts-shadow-sm);
             transition: all 0.2s ease;
         }
@@ -526,13 +591,13 @@ def get_custom_css(theme_mode: str = "light") -> str:
             box-shadow: var(--ts-shadow-hover);
         }
         .ts-avatar {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
             background: linear-gradient(135deg, #6C4BF4 0%, #4F46E5 100%);
             color: #FFFFFF;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -541,40 +606,48 @@ def get_custom_css(theme_mode: str = "light") -> str:
         .ts-skill-pill {
             background: var(--ts-pill-bg);
             color: var(--ts-pill-text);
-            padding: 0.22rem 0.6rem;
+            padding: 0.2rem 0.55rem;
             border-radius: 6px;
             font-size: 0.74rem;
             font-weight: 600;
             display: inline-block;
-            margin-right: 0.35rem;
-            margin-bottom: 0.35rem;
+            margin-right: 0.3rem;
+            margin-bottom: 0.3rem;
             border: 1px solid var(--ts-pill-border);
         }
+
+        /* Compact Empty State Card */
         .ts-empty-state {
             text-align: center;
-            padding: 3rem 1.5rem;
+            padding: 1.75rem 1.5rem;
             background: #FFFFFF;
             border: 1px dashed #CBD5E1;
-            border-radius: 14px;
-            margin: 1.25rem 0;
+            border-radius: var(--ts-radius-md);
+            margin: 0.5rem 0;
         }
         .ts-empty-icon {
-            font-size: 2.6rem;
-            margin-bottom: 0.75rem;
-            display: inline-block;
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: #EEF2FF;
+            color: #6C4BF4;
+            margin: 0 auto 0.65rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .ts-empty-title {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #111827;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.25rem;
         }
         .ts-empty-desc {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: #64748B;
             max-width: 460px;
             margin: 0 auto;
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         /* Amber Warning Banner */
@@ -582,21 +655,21 @@ def get_custom_css(theme_mode: str = "light") -> str:
             background: #FEF3C7;
             border: 1px solid #F59E0B;
             border-radius: 10px;
-            padding: 0.75rem 1rem;
+            padding: 0.65rem 1rem;
             color: #92400E;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 500;
             display: flex;
             align-items: center;
             gap: 0.6rem;
-            margin-bottom: 1rem;
+            margin: 0;
         }
 
         /* ==================== NATIVE STREAMLIT WIDGET POLISH ==================== */
         .main .stButton > button {
             border-radius: 9px !important;
             font-weight: 600 !important;
-            font-size: 0.875rem !important;
+            font-size: 0.86rem !important;
             transition: all 0.16s ease !important;
         }
         .main .stButton > button[kind="primary"] {
@@ -626,12 +699,11 @@ def get_custom_css(theme_mode: str = "light") -> str:
             background: #F5F3FF !important;
         }
 
-        /* File Uploader Dropzone */
         [data-testid="stFileUploaderDropzone"] {
             background: #FFFFFF !important;
             border: 2px dashed #A5B4FC !important;
             border-radius: 12px !important;
-            padding: 1.5rem !important;
+            padding: 1.25rem !important;
             transition: all 0.2s ease !important;
         }
         [data-testid="stFileUploaderDropzone"]:hover {
@@ -666,9 +738,11 @@ def get_custom_css(theme_mode: str = "light") -> str:
             .ts-workflow-grid {
                 grid-template-columns: 1fr;
             }
-            .main .block-container {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
+            [data-testid="stMainBlockContainer"],
+            .main .block-container,
+            .block-container {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
             }
         }
     </style>"""
