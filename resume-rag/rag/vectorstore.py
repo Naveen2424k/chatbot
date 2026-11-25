@@ -1,6 +1,17 @@
 import os
+import sys
 import logging
 from typing import List
+
+# Ensure MSVC runtime DLLs in the virtual environment are discoverable on Windows
+if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+    _scripts_dir = os.path.dirname(sys.executable)
+    if os.path.isdir(_scripts_dir):
+        try:
+            os.add_dll_directory(_scripts_dir)
+        except Exception:
+            pass
+
 from langchain_core.documents import Document
 # pyrefly: ignore [missing-import]
 from langchain_text_splitters import RecursiveCharacterTextSplitter
