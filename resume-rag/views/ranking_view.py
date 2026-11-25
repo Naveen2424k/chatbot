@@ -65,22 +65,22 @@ def render_ranking_view(candidates: List[Dict[str, Any]], db_manager, api_key: s
 
         with st.container():
             card_html = f"""
-            <div style="background:#111827; border:1px solid #1f2937; border-left:4px solid {color}; border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1rem;">
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:4px solid {color}; border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1rem; box-shadow:0 1px 3px rgba(15,23,42,0.05);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:1rem;">
                         <span style="font-size:1.6rem; font-weight:800; min-width:45px; text-align:center;">{medal}</span>
                         <div>
-                            <h4 style="margin:0; font-size:1.2rem; font-weight:700; color:#f8fafc;">{row['name']}</h4>
-                            <p style="margin:0.2rem 0 0 0; font-size:0.85rem; color:#94a3b8;">
+                            <h4 style="margin:0; font-size:1.15rem; font-weight:700; color:#111827;">{row['name']}</h4>
+                            <p style="margin:0.2rem 0 0 0; font-size:0.85rem; color:#64748B;">
                                 📧 {row.get('email', 'N/A')} | 💼 {row.get('experience_years', 0.0)} yrs experience | 🎓 {str(row.get('education', 'N/A'))[:45]}
                             </p>
                         </div>
                     </div>
                     <div style="text-align:right;">
-                        <span style="background:{color}22; color:{color}; border:1px solid {color}44; padding:0.35rem 0.8rem; border-radius:8px; font-weight:700; font-size:0.9rem;">
+                        <span style="background:{color}18; color:{color}; border:1px solid {color}40; padding:0.35rem 0.8rem; border-radius:8px; font-weight:700; font-size:0.9rem;">
                             Score: {score}/100
                         </span>
-                        <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.3rem;">{grade}</div>
+                        <div style="font-size:0.75rem; color:#64748B; margin-top:0.3rem;">{grade}</div>
                     </div>
                 </div>
             </div>

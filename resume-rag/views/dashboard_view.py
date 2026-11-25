@@ -50,31 +50,31 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
     # 2. Charts Row: Experience Distribution & Top Skills
     col_chart1, col_chart2 = st.columns(2)
     with col_chart1:
-        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#f8fafc; margin-bottom:0.75rem;'>Candidate Experience Distribution</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#111827; margin-bottom:0.75rem;'>Candidate Experience Distribution</h4>", unsafe_allow_html=True)
         if 'experience_years' in df.columns:
             exp_data = df['experience_years'].dropna()
             fig_exp = px.histogram(
                 df, 
                 x="experience_years", 
                 nbins=8,
-                color_discrete_sequence=["#6366f1"],
+                color_discrete_sequence=["#6C4BF4"],
                 labels={"experience_years": "Years of Experience", "count": "Candidates"}
             )
             fig_exp.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8"),
+                font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=260,
-                xaxis=dict(showgrid=True, gridcolor="#1f293d"),
-                yaxis=dict(showgrid=True, gridcolor="#1f293d")
+                xaxis=dict(showgrid=True, gridcolor="#E2E8F0"),
+                yaxis=dict(showgrid=True, gridcolor="#E2E8F0")
             )
             st.plotly_chart(fig_exp, use_container_width=True)
         else:
             st.info("No experience data available.")
 
     with col_chart2:
-        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#f8fafc; margin-bottom:0.75rem;'>Top In-Demand Skills in Pipeline</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#111827; margin-bottom:0.75rem;'>Top In-Demand Skills in Pipeline</h4>", unsafe_allow_html=True)
         skills_freq = get_unique_skills(candidates)
         if skills_freq:
             top_skills = skills_freq[:8]
@@ -91,7 +91,7 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
             fig_skills.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8"),
+                font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=260,
                 yaxis=dict(autorange="reversed"),
@@ -106,14 +106,14 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
     # 3. Recent Activity & Quick Action Row
     col_rec, col_quick = st.columns([3, 2])
     with col_rec:
-        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#f8fafc; margin-bottom:0.75rem;'>Recent Candidate Additions</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#111827; margin-bottom:0.75rem;'>Recent Candidate Additions</h4>", unsafe_allow_html=True)
         # Show top 5 sorted by score or name
         recent_cands = df.head(5)[['name', 'email', 'experience_years', 'resume_score']]
         recent_cands.columns = ['Name', 'Email', 'Experience (Yrs)', 'Resume Score']
         st.dataframe(recent_cands, use_container_width=True, hide_index=True)
 
     with col_quick:
-        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#f8fafc; margin-bottom:0.75rem;'>Quick Navigation</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='font-size:1.05rem; font-weight:700; color:#111827; margin-bottom:0.75rem;'>Quick Navigation</h4>", unsafe_allow_html=True)
         q1, q2 = st.columns(2)
         with q1:
             if st.button("💬 Open AI Chatbot", use_container_width=True):

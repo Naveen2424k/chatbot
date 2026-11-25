@@ -62,7 +62,7 @@ def render_analytics_view(candidates: List[Dict[str, Any]], db_manager, api_key:
             fig_skills.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8"),
+                font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300,
                 yaxis=dict(autorange="reversed"),
@@ -82,17 +82,17 @@ def render_analytics_view(candidates: List[Dict[str, Any]], db_manager, api_key:
                 size="resume_score",
                 hover_data=["name"],
                 color="resume_score",
-                color_continuous_scale="Sunset",
+                color_continuous_scale="Purples",
                 labels={"experience_years": "Experience (Years)", "resume_score": "Resume Score"}
             )
             fig_scatter.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8"),
+                font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300,
-                xaxis=dict(showgrid=True, gridcolor="#1f293d"),
-                yaxis=dict(showgrid=True, gridcolor="#1f293d")
+                xaxis=dict(showgrid=True, gridcolor="#E2E8F0"),
+                yaxis=dict(showgrid=True, gridcolor="#E2E8F0")
             )
             st.plotly_chart(fig_scatter, use_container_width=True)
 

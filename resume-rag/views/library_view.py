@@ -116,7 +116,7 @@ def render_library_view(candidates: List[Dict[str, Any]], db_manager, api_key: s
             with col_d2:
                 st.markdown("#### Work History & Projects")
                 hist_html = f"""
-                <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem; font-size:0.9rem; line-height:1.6; color:#e2e8f0; max-height:280px; overflow-y:auto;">
+                <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:1.2rem; font-size:0.9rem; line-height:1.6; color:#334155; max-height:280px; overflow-y:auto;">
                     {selected_cand.get('experience_details', 'No details recorded.')}
                 </div>
                 """

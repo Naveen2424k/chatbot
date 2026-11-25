@@ -90,28 +90,28 @@ def render_comparison_view(candidates: List[Dict[str, Any]], db_manager, api_key
         is_short = cand['id'] in shortlisted_ids
         with cols[idx]:
             card_html = f"""
-            <div style="background:#111827; border:1px solid #1f2937; border-radius:12px; padding:1.2rem; min-height:500px;">
-                <h4 style="color:#ffffff; margin:0 0 0.25rem 0;">{cand['name']}</h4>
-                <p style="font-size:0.8rem; color:#94a3b8; margin:0 0 0.75rem 0;">📧 {cand.get('email', 'N/A')}</p>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1.2rem; min-height:460px; box-shadow:0 1px 3px rgba(15,23,42,0.05);">
+                <h4 style="color:#111827; margin:0 0 0.25rem 0;">{cand['name']}</h4>
+                <p style="font-size:0.8rem; color:#64748B; margin:0 0 0.75rem 0;">{cand.get('email', 'N/A')}</p>
                 
                 <div style="margin-bottom:0.75rem;">
-                    <span class="ts-badge ts-badge-success">Score: {cand.get('resume_score', 0)}/100</span>
-                    {f"<span class='ts-badge ts-badge-primary'>JD: {cand.get('match_percentage')}%</span>" if cand.get('match_percentage') is not None else ""}
+                    <span class="ts-badge ts-badge-light-success">Score: {cand.get('resume_score', 0)}/100</span>
+                    {f"<span class='ts-badge ts-badge-light-primary'>JD: {cand.get('match_percentage')}%</span>" if cand.get('match_percentage') is not None else ""}
                 </div>
 
-                <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.25rem;"><strong>Work Experience</strong></p>
-                <p style="font-size:0.95rem; color:#f8fafc; font-weight:700;">{cand.get('experience_years', 0.0)} years</p>
+                <p style="font-size:0.82rem; color:#64748B; margin-bottom:0.15rem;"><strong>Work Experience</strong></p>
+                <p style="font-size:0.95rem; color:#111827; font-weight:700;">{cand.get('experience_years', 0.0)} years</p>
 
-                <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.25rem;"><strong>Education</strong></p>
-                <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.4;">{cand.get('education', 'N/A')}</p>
+                <p style="font-size:0.82rem; color:#64748B; margin-bottom:0.15rem;"><strong>Education</strong></p>
+                <p style="font-size:0.82rem; color:#334155; line-height:1.4;">{cand.get('education', 'N/A')}</p>
 
-                <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.25rem;"><strong>Key Skills</strong></p>
+                <p style="font-size:0.82rem; color:#64748B; margin-bottom:0.25rem;"><strong>Key Skills</strong></p>
                 <div style="margin-bottom:0.75rem;">
                     {"".join([f'<span class="ts-skill-pill">{s.strip()}</span>' for s in str(cand.get('skills', '')).split(',') if s.strip()][:6])}
                 </div>
 
-                <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.25rem;"><strong>Summary</strong></p>
-                <p style="font-size:0.82rem; color:#94a3b8; line-height:1.4;">{cand.get('summary', 'N/A')[:180]}...</p>
+                <p style="font-size:0.82rem; color:#64748B; margin-bottom:0.15rem;"><strong>Summary</strong></p>
+                <p style="font-size:0.82rem; color:#475569; line-height:1.45;">{cand.get('summary', 'N/A')[:180]}...</p>
             </div>
             """
             render_html(card_html)

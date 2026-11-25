@@ -50,28 +50,28 @@ def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_man
     col_h1, col_h2, col_h3 = st.columns(3)
     with col_h1:
         h1_html = f"""
-        <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
-            <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">SQLite Relational DB</p>
-            <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">{db_size / 1024:.1f} KB</h3>
-            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Path: metadata.db</p>
+        <div class="ts-panel-card">
+            <p style="margin:0; font-size:0.75rem; color:#64748B; text-transform:uppercase; font-weight:700;">SQLite Relational DB</p>
+            <h3 style="margin:0.25rem 0 0 0; color:#111827;">{db_size / 1024:.1f} KB</h3>
+            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748B;">Path: metadata.db</p>
         </div>
         """
         render_html(h1_html)
     with col_h2:
         h2_html = """
-        <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
-            <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">ChromaDB Vector Store</p>
-            <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">Online</h3>
-            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Collection: resume_rag</p>
+        <div class="ts-panel-card">
+            <p style="margin:0; font-size:0.75rem; color:#64748B; text-transform:uppercase; font-weight:700;">ChromaDB Vector Store</p>
+            <h3 style="margin:0.25rem 0 0 0; color:#16A34A;">Online</h3>
+            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748B;">Collection: resume_rag</p>
         </div>
         """
         render_html(h2_html)
     with col_h3:
         h3_html = f"""
-        <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:1.2rem;">
-            <p style="margin:0; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">Uploaded Resumes</p>
-            <h3 style="margin:0.25rem 0 0 0; color:#f8fafc;">{uploads_count} Files</h3>
-            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748b;">Directory: uploads/</p>
+        <div class="ts-panel-card">
+            <p style="margin:0; font-size:0.75rem; color:#64748B; text-transform:uppercase; font-weight:700;">Uploaded Resumes</p>
+            <h3 style="margin:0.25rem 0 0 0; color:#111827;">{uploads_count} Files</h3>
+            <p style="margin:0.2rem 0 0 0; font-size:0.75rem; color:#64748B;">Directory: uploads/</p>
         </div>
         """
         render_html(h3_html)
