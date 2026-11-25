@@ -37,13 +37,13 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        render_metric_card("Total Candidates", total_cands, "Indexed in SQLite & ChromaDB")
+        render_metric_card("Total Candidates", total_cands, "Indexed in SQLite & ChromaDB", icon="👥")
     with col2:
-        render_metric_card("Average Resume Score", f"{avg_score}/100", "Quality evaluation by Gemini")
+        render_metric_card("Average Resume Score", f"{avg_score}/100", "Quality evaluation by Gemini", icon="⭐")
     with col3:
-        render_metric_card("Average JD Match", avg_jd_match, "Based on active Job Description" if has_jd_matches else "Upload JD to compute")
+        render_metric_card("Average JD Match", avg_jd_match, "Based on active Job Description" if has_jd_matches else "Upload JD to compute", icon="🎯")
     with col4:
-        render_metric_card("Shortlisted Candidates", shortlisted_count, "Flagged for interview")
+        render_metric_card("Shortlisted Candidates", shortlisted_count, "Flagged for interview", icon="⚡")
 
     st.markdown("<br>", unsafe_allow_html=True)
 

@@ -1,50 +1,159 @@
 """
 Enterprise SaaS theme, design tokens, and CSS styling for TalentSync AI.
-Supports modern typography, glassmorphism, responsive cards, and clean dark/light UI.
+Supports both Dark and Light modes, custom sidebar navigation pills, glassmorphic cards,
+and polished Streamlit widget overrides.
 """
 
-def get_custom_css() -> str:
-    return """<style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-        /* Root CSS Variables */
-        :root {
-            --primary-50: #eef2ff;
-            --primary-100: #e0e7ff;
+def get_custom_css(theme_mode: str = "dark") -> str:
+    is_light = theme_mode == "light"
+
+    if is_light:
+        tokens = """
+            --ts-bg-app: #f8fafc;
+            --ts-bg-sidebar: #ffffff;
+            --ts-bg-card: #ffffff;
+            --ts-bg-card-alt: #f1f5f9;
+            --ts-bg-header: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            --ts-border: #e2e8f0;
+            --ts-border-hover: #6366f1;
+            --ts-text-main: #0f172a;
+            --ts-text-sub: #475569;
+            --ts-text-muted: #64748b;
+            --ts-pill-bg: #f1f5f9;
+            --ts-pill-text: #334155;
+            --ts-pill-border: #cbd5e1;
+            --ts-nav-hover: rgba(99, 102, 241, 0.08);
+            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.04) 100%);
+            --ts-nav-active-text: #4338ca;
+            --ts-shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+            --ts-shadow-hover: 0 12px 24px -4px rgba(99, 102, 241, 0.15);
+            --ts-empty-bg: #f8fafc;
+        """
+    else:
+        tokens = """
+            --ts-bg-app: #090d16;
+            --ts-bg-sidebar: #0d121f;
+            --ts-bg-card: #111827;
+            --ts-bg-card-alt: #0f172a;
+            --ts-bg-header: linear-gradient(135deg, rgba(30, 27, 75, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+            --ts-border: #1f293d;
+            --ts-border-hover: #6366f1;
+            --ts-text-main: #f8fafc;
+            --ts-text-sub: #cbd5e1;
+            --ts-text-muted: #94a3b8;
+            --ts-pill-bg: rgba(30, 41, 59, 0.85);
+            --ts-pill-text: #e2e8f0;
+            --ts-pill-border: rgba(71, 85, 105, 0.45);
+            --ts-nav-hover: rgba(99, 102, 241, 0.1);
+            --ts-nav-active-bg: linear-gradient(90deg, rgba(99, 102, 241, 0.22) 0%, rgba(79, 70, 229, 0.06) 100%);
+            --ts-nav-active-text: #e0e7ff;
+            --ts-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+            --ts-shadow-hover: 0 12px 28px -5px rgba(99, 102, 241, 0.25);
+            --ts-empty-bg: rgba(17, 24, 39, 0.65);
+        """
+
+    return f"""<style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        :root {{
             --primary-500: #6366f1;
             --primary-600: #4f46e5;
-            --primary-700: #4338ca;
             --accent-emerald: #10b981;
             --accent-amber: #f59e0b;
             --accent-rose: #f43f5e;
-            --accent-cyan: #06b6d4;
-            --bg-dark-base: #090d16;
-            --bg-dark-card: #111827;
-            --bg-dark-card-hover: #1f2937;
-            --border-dark: #1f293d;
-            --border-dark-highlight: #374151;
-            --text-primary: #f9fafb;
-            --text-secondary: #9ca3af;
-            --text-muted: #6b7280;
-        }
+            {tokens}
+        }}
 
-        html, body, [class*="css"], .stApp {
+        html, body, [class*="css"], .stApp {{
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
             letter-spacing: -0.01em;
-        }
+            background-color: var(--ts-bg-app) !important;
+            color: var(--ts-text-main) !important;
+        }}
 
-        code, pre {
+        code, pre {{
             font-family: 'JetBrains Mono', monospace !important;
-        }
+        }}
+
+        /* Main container spacing & max width */
+        .main .block-container {{
+            padding-top: 1.5rem !important;
+            padding-bottom: 3rem !important;
+            max-width: 1420px !important;
+        }}
+
+        /* Hide noisy Streamlit deploy button & footer */
+        #MainMenu {{visibility: hidden;}}
+        footer {{visibility: hidden;}}
+        [data-testid="stAppDeployButton"] {{display: none;}}
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {{
+            width: 6px;
+            height: 6px;
+        }}
+        ::-webkit-scrollbar-track {{
+            background: transparent;
+        }}
+        ::-webkit-scrollbar-thumb {{
+            background: rgba(148, 163, 184, 0.28);
+            border-radius: 9999px;
+        }}
+        ::-webkit-scrollbar-thumb:hover {{
+            background: rgba(99, 102, 241, 0.6);
+        }}
+
+        /* Sidebar Styling */
+        [data-testid="stSidebar"] {{
+            background-color: var(--ts-bg-sidebar) !important;
+            border-right: 1px solid var(--ts-border) !important;
+        }}
+
+        /* Transform Sidebar Radio into Sleek SaaS Nav Pills */
+        [data-testid="stSidebar"] div[role="radiogroup"] {{
+            gap: 0.2rem !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label {{
+            width: 100% !important;
+            padding: 0.55rem 0.85rem !important;
+            border-radius: 10px !important;
+            margin: 0 !important;
+            cursor: pointer !important;
+            border: 1px solid transparent !important;
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{
+            display: none !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label p {{
+            font-size: 0.9rem !important;
+            font-weight: 500 !important;
+            color: var(--ts-text-sub) !important;
+            margin: 0 !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+            background: var(--ts-nav-hover) !important;
+            transform: translateX(3px);
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+            background: var(--ts-nav-active-bg) !important;
+            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+            box-shadow: inset 3px 0 0 #6366f1 !important;
+        }}
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {{
+            color: var(--ts-nav-active-text) !important;
+            font-weight: 700 !important;
+        }}
 
         /* Top Enterprise SaaS Header */
-        .ts-header {
-            background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.25);
+        .ts-header {{
+            background: var(--ts-bg-header);
+            border: 1px solid rgba(99, 102, 241, 0.3);
             border-radius: 18px;
             padding: 1.5rem 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.5), 0 0 20px rgba(99, 102, 241, 0.1);
+            margin-bottom: 1.75rem;
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.45), 0 0 24px rgba(99, 102, 241, 0.12);
             display: flex;
             flex-wrap: wrap;
             gap: 1.25rem;
@@ -52,44 +161,10 @@ def get_custom_css() -> str:
             justify-content: space-between;
             width: 100%;
             box-sizing: border-box;
-            backdrop-filter: blur(12px);
-        }
+        }}
 
-        .ts-header-title-box {
-            flex: 1 1 350px;
-            min-width: 280px;
-        }
-
-        .ts-header-title {
-            color: #ffffff !important;
-            font-size: 2.1rem !important;
-            font-weight: 800 !important;
-            margin: 0 !important;
-            white-space: normal;
-            word-break: normal;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .ts-header-sub {
-            color: #94a3b8 !important;
-            font-size: 0.98rem !important;
-            margin: 0.35rem 0 0 0 !important;
-            font-weight: 400;
-        }
-
-        .ts-header-badges-box {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        /* Pill Badge */
-        .ts-badge {
+        /* Pill Badges */
+        .ts-badge {{
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -97,184 +172,229 @@ def get_custom_css() -> str:
             border-radius: 9999px;
             font-size: 0.78rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .ts-badge-primary {
-            background: rgba(99, 102, 241, 0.15);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }}
+        .ts-badge-primary {{
+            background: rgba(99, 102, 241, 0.16);
             color: #a5b4fc;
             border: 1px solid rgba(99, 102, 241, 0.35);
-        }
-
-        .ts-badge-success {
-            background: rgba(16, 185, 129, 0.15);
+        }}
+        .ts-badge-success {{
+            background: rgba(16, 185, 129, 0.16);
             color: #6ee7b7;
             border: 1px solid rgba(16, 185, 129, 0.35);
-        }
-
-        .ts-badge-warning {
-            background: rgba(245, 158, 11, 0.15);
+        }}
+        .ts-badge-warning {{
+            background: rgba(245, 158, 11, 0.16);
             color: #fcd34d;
             border: 1px solid rgba(245, 158, 11, 0.35);
-        }
-
-        .ts-badge-danger {
-            background: rgba(244, 63, 94, 0.15);
+        }}
+        .ts-badge-danger {{
+            background: rgba(244, 63, 94, 0.16);
             color: #fda4af;
             border: 1px solid rgba(244, 63, 94, 0.35);
-        }
+        }}
 
-        /* Metric Card Grid */
-        .ts-metric-card {
-            background: linear-gradient(180deg, #131c2e 0%, #0d1522 100%);
-            border: 1px solid #1f2d45;
-            border-radius: 14px;
-            padding: 1.4rem 1.5rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        /* KPI Metric Cards */
+        .ts-metric-card {{
+            background: var(--ts-bg-card);
+            border: 1px solid var(--ts-border);
+            border-radius: 16px;
+            padding: 1.35rem 1.45rem;
+            box-shadow: var(--ts-shadow-card);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
-        }
-
-        .ts-metric-card:hover {
+        }}
+        .ts-metric-card:hover {{
             transform: translateY(-3px);
-            border-color: #6366f1;
-            box-shadow: 0 12px 25px -5px rgba(99, 102, 241, 0.25);
-        }
-
-        .ts-metric-card::before {
+            border-color: var(--ts-border-hover);
+            box-shadow: var(--ts-shadow-hover);
+        }}
+        .ts-metric-card::before {{
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #6366f1, #818cf8);
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .ts-metric-card:hover::before {
-            opacity: 1;
-        }
-
-        .ts-metric-value {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #f8fafc;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            font-feature-settings: "tnum";
-        }
-
-        .ts-metric-title {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 0.4rem;
-        }
-
-        .ts-metric-subtext {
-            font-size: 0.78rem;
-            color: #64748b;
-            margin-top: 0.4rem;
-        }
-
-        /* Section Headings */
-        .ts-section-header {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+            opacity: 0.75;
+        }}
+        .ts-metric-top {{
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 1rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .ts-section-title {
-            font-size: 1.35rem;
+            margin-bottom: 0.45rem;
+        }}
+        .ts-metric-icon {{
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }}
+        .ts-metric-value {{
+            font-size: 2.05rem;
+            font-weight: 800;
+            color: var(--ts-text-main);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-feature-settings: "tnum";
+        }}
+        .ts-metric-title {{
+            font-size: 0.74rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--ts-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.45rem;
+        }}
+        .ts-metric-subtext {{
+            font-size: 0.78rem;
+            color: var(--ts-text-muted);
+            margin-top: 0.35rem;
+        }}
+
+        /* Section Headings */
+        .ts-section-header {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--ts-border);
+        }}
+        .ts-section-title {{
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--ts-text-main);
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
             gap: 0.6rem;
-        }
+        }}
 
         /* Candidate Card */
-        .ts-candidate-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 14px;
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
+        .ts-candidate-card {{
+            background: var(--ts-bg-card);
+            border: 1px solid var(--ts-border);
+            border-radius: 16px;
+            padding: 1.4rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--ts-shadow-card);
             transition: all 0.2s ease;
-        }
-
-        .ts-candidate-card:hover {
-            border-color: #4b5563;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
+        }}
+        .ts-candidate-card:hover {{
+            border-color: var(--ts-border-hover);
+            box-shadow: var(--ts-shadow-hover);
+        }}
+        .ts-avatar {{
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }}
 
         /* Skill Pills */
-        .ts-skill-pill {
-            background: rgba(30, 41, 59, 0.85);
-            color: #cbd5e1;
+        .ts-skill-pill {{
+            background: var(--ts-pill-bg);
+            color: var(--ts-pill-text);
             padding: 0.25rem 0.65rem;
             border-radius: 6px;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 600;
             display: inline-block;
             margin-right: 0.35rem;
             margin-bottom: 0.35rem;
-            border: 1px solid rgba(71, 85, 105, 0.4);
+            border: 1px solid var(--ts-pill-border);
             transition: all 0.15s ease;
-        }
-
-        .ts-skill-pill:hover {
-            background: rgba(99, 102, 241, 0.2);
-            color: #e0e7ff;
+        }}
+        .ts-skill-pill:hover {{
+            background: rgba(99, 102, 241, 0.18);
+            color: #6366f1;
             border-color: rgba(99, 102, 241, 0.5);
-        }
-
-        /* Quick prompt button chips */
-        .stButton>button[kind="secondary"] {
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
+        }}
 
         /* Empty state container */
-        .ts-empty-state {
+        .ts-empty-state {{
             text-align: center;
             padding: 3.5rem 2rem;
-            background: rgba(17, 24, 39, 0.6);
-            border: 1px dashed #374151;
-            border-radius: 16px;
+            background: var(--ts-empty-bg);
+            border: 1px dashed var(--ts-border);
+            border-radius: 18px;
             margin: 1.5rem 0;
-        }
-
-        .ts-empty-icon {
+        }}
+        .ts-empty-icon {{
             font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             display: inline-block;
-            filter: drop-shadow(0 4px 10px rgba(99, 102, 241, 0.3));
-        }
-
-        .ts-empty-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #f3f4f6;
-            margin-bottom: 0.4rem;
-        }
-
-        .ts-empty-desc {
+            filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.35));
+        }}
+        .ts-empty-title {{
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ts-text-main);
+            margin-bottom: 0.45rem;
+        }}
+        .ts-empty-desc {{
             font-size: 0.92rem;
-            color: #9ca3af;
+            color: var(--ts-text-muted);
             max-width: 480px;
-            margin: 0 auto 1.5rem auto;
-            line-height: 1.5;
-        }
+            margin: 0 auto 1.25rem auto;
+            line-height: 1.55;
+        }}
+
+        /* Polish Streamlit Native Buttons, Uploaders, Tabs & Expanders */
+        .stButton > button {{
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            transition: all 0.18s ease !important;
+        }}
+        .stButton > button[kind="primary"] {{
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+            border: none !important;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+        }}
+        .stButton > button[kind="primary"]:hover {{
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5) !important;
+        }}
+
+        [data-testid="stFileUploaderDropzone"] {{
+            border: 2px dashed rgba(99, 102, 241, 0.45) !important;
+            border-radius: 14px !important;
+            background: rgba(99, 102, 241, 0.04) !important;
+            padding: 1.25rem !important;
+            transition: all 0.2s ease !important;
+        }}
+        [data-testid="stFileUploaderDropzone"]:hover {{
+            border-color: #6366f1 !important;
+            background: rgba(99, 102, 241, 0.08) !important;
+        }}
+
+        [data-testid="stExpander"] {{
+            border: 1px solid var(--ts-border) !important;
+            border-radius: 12px !important;
+            background: var(--ts-bg-card) !important;
+        }}
+
+        button[data-baseweb="tab"] {{
+            border-radius: 8px 8px 0 0 !important;
+            font-weight: 600 !important;
+        }}
     </style>"""

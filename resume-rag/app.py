@@ -49,14 +49,16 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Inject Custom Enterprise SaaS Theme
-st.markdown(get_custom_css(), unsafe_allow_html=True)
-
 # Session State Initialization
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "nav_selection" not in st.session_state:
     st.session_state.nav_selection = "Dashboard"
+if "theme_mode" not in st.session_state:
+    st.session_state.theme_mode = "dark"
+
+# Inject Custom Enterprise SaaS Theme
+st.markdown(get_custom_css(st.session_state.theme_mode), unsafe_allow_html=True)
 
 # Paths configuration (Preserved identical paths)
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -141,12 +143,18 @@ with st.sidebar:
     
     # Candidate Counter & Quick Stats in Sidebar
     shortlisted_count = len(db_manager.get_shortlisted_ids())
-    st.markdown(f"""
-        <div style="font-size:0.8rem; color:#94a3b8; line-height:1.6;">
-            <div>👥 <strong>{len(all_candidates)}</strong> Candidates Indexed</div>
-            <div>⭐ <strong>{shortlisted_count}</strong> Shortlisted</div>
-        </div>
-    """, unsafe_allow_html=True)
+    stats_html = f"""<div style="background:var(--ts-bg-card); border:1px solid var(--ts-border); border-radius:10px; padding:0.75rem 0.9rem; font-size:0.82rem; color:var(--ts-text-sub); line-height:1.7; margin-bottom:0.85rem;">
+<div>👥 <strong>{len(all_candidates)}</strong> Candidates Indexed</div>
+<div>⭐ <strong>{shortlisted_count}</strong> Shortlisted</div>
+</div>"""
+    st.markdown(stats_html, unsafe_allow_html=True)
+
+    # Theme Toggle
+    is_light = st.session_state.theme_mode == "light"
+    theme_label = "🌙 Switch to Dark Mode" if is_light else "☀️ Switch to Light Mode"
+    if st.button(theme_label, use_container_width=True, key="theme_toggle_btn"):
+        st.session_state.theme_mode = "dark" if is_light else "light"
+        st.rerun()
 
 # ----------------- MAIN CONTENT ROUTING -----------------
 
