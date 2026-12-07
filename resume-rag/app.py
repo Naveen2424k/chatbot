@@ -99,9 +99,9 @@ with st.sidebar:
 
     # Dynamic AI Connection Status
     if api_key:
-        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.32); padding:0.4rem 0.7rem; border-radius:8px; font-size:0.75rem; color:#86EFAC; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; box-shadow:0 0 8px #4ADE80;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.3); padding:0.42rem 0.75rem; border-radius:8px; font-size:0.74rem; color:#86EFAC; display:flex; align-items:center; gap:0.5rem; margin:0.15rem 0 0.9rem 0; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; box-shadow:0 0 8px #4ADE80;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.35); padding:0.4rem 0.7rem; border-radius:8px; font-size:0.75rem; color:#FCA5A5; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.32); padding:0.42rem 0.75rem; border-radius:8px; font-size:0.74rem; color:#FCA5A5; display:flex; align-items:center; gap:0.5rem; margin:0.15rem 0 0.9rem 0; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
 
     # Primary Navigation Items (Lucide SVG icons applied cleanly via theme.py)
     primary_nav = [
@@ -116,7 +116,7 @@ with st.sidebar:
         "Analytics",
     ]
 
-    st.markdown("<p style='font-size:0.7rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.45rem; padding-left:0.25rem;'>MAIN NAVIGATION</p>", unsafe_allow_html=True)
+    st.markdown("<div style='font-size:0.68rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.09em; margin:0.1rem 0 0.35rem 0.35rem;'>MAIN NAVIGATION</div>", unsafe_allow_html=True)
 
     for option in primary_nav:
         is_active = st.session_state.nav_selection == option
@@ -130,7 +130,7 @@ with st.sidebar:
             st.session_state.nav_selection = option
             st.rerun()
 
-    st.markdown("---")
+    st.markdown('<div style="height:1px; background:rgba(255,255,255,0.09); margin:0.55rem 0;"></div>', unsafe_allow_html=True)
 
     # Settings placed near the bottom of the sidebar
     is_settings_active = st.session_state.nav_selection == "Settings"
@@ -144,9 +144,15 @@ with st.sidebar:
         st.rerun()
 
     shortlisted_count = len(db_manager.get_shortlisted_ids())
-    stats_html = f"""<div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.7rem 0.85rem; font-size:0.78rem; color:#CBD5E1; line-height:1.65; margin-top:0.75rem;">
-<div style="display:flex; justify-content:space-between;"><span>Indexed Candidates</span><strong style="color:#FFFFFF;">{len(all_candidates)}</strong></div>
-<div style="display:flex; justify-content:space-between;"><span>Shortlisted</span><strong style="color:#C4B5FD;">{shortlisted_count}</strong></div>
+    stats_html = f"""<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.6rem;">
+<div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:9px; padding:0.5rem 0.65rem;">
+<div style="font-size:0.66rem; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; font-weight:600;">Indexed</div>
+<div style="font-size:1.05rem; font-weight:700; color:#FFFFFF; margin-top:0.1rem;">{len(all_candidates)}</div>
+</div>
+<div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:9px; padding:0.5rem 0.65rem;">
+<div style="font-size:0.66rem; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; font-weight:600;">Shortlisted</div>
+<div style="font-size:1.05rem; font-weight:700; color:#C4B5FD; margin-top:0.1rem;">{shortlisted_count}</div>
+</div>
 </div>"""
     st.markdown(stats_html, unsafe_allow_html=True)
 

@@ -188,8 +188,8 @@ def get_custom_css(theme_mode: str = "light") -> str:
             justify-content: flex-start !important;
             text-align: left !important;
             padding: 0 12px !important;
-            border-radius: 10px !important;
-            font-size: 0.875rem !important;
+            border-radius: 9px !important;
+            font-size: 0.84rem !important;
             font-weight: 500 !important;
             transition: all 0.16s ease !important;
         }
