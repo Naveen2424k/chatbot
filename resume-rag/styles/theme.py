@@ -154,27 +154,36 @@ def get_custom_css(theme_mode: str = "light") -> str:
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(108, 75, 244, 0.55); }
 
-        /* ==================== DARK NAVY-PURPLE SIDEBAR (264px WHEN EXPANDED) ==================== */
+        /* ==================== DARK NAVY-PURPLE SIDEBAR (RESIZABLE & COLLAPSIBLE) ==================== */
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #181734 0%, #121129 100%) !important;
             border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
         }
-        [data-testid="stSidebar"]:not([aria-expanded="false"]) {
-            width: var(--ts-sidebar-width) !important;
-            min-width: var(--ts-sidebar-width) !important;
-            max-width: var(--ts-sidebar-width) !important;
-        }
-        [data-testid="stSidebar"][aria-expanded="false"] {
-            width: 0px !important;
-            min-width: 0px !important;
-            max-width: 0px !important;
-            border-right: none !important;
-        }
         [data-testid="stSidebarHeader"] {
             height: auto !important;
             min-height: 0 !important;
-            padding: 12px 14px 0 14px !important;
+            padding: 10px 14px 0 14px !important;
             margin: 0 !important;
+        }
+        [data-testid="stSidebarCollapseButton"],
+        [data-testid="stSidebarCollapseButton"] button,
+        [data-testid="stSidebarHeader"] button {
+            color: #E2E8F0 !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 8px !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        [data-testid="stSidebarCollapseButton"] svg,
+        [data-testid="stSidebarHeader"] button svg {
+            color: #E2E8F0 !important;
+            fill: currentColor !important;
+        }
+        [data-testid="stSidebarCollapseButton"] button:hover,
+        [data-testid="stSidebarHeader"] button:hover {
+            background: rgba(108, 75, 244, 0.35) !important;
+            color: #FFFFFF !important;
         }
         [data-testid="stSidebarUserContent"],
         [data-testid="stSidebarContent"] {
