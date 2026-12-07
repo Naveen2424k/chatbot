@@ -28,16 +28,8 @@ def render_app_header(
     """Renders the unified, compact workspace header bar with live status, alerts, and profile."""
     page_title = _PAGE_DISPLAY_TITLES.get(current_page, current_page)
 
-    if api_connected:
-        llm_chip = '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;font-size:0.72rem;font-weight:600;background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0;white-space:nowrap;"><span style="width:6px;height:6px;border-radius:50%;background:#16A34A;"></span>Gemini Online</span>'
-    else:
-        llm_chip = '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;font-size:0.72rem;font-weight:600;background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA;white-space:nowrap;"><span style="width:6px;height:6px;border-radius:50%;background:#EF4444;"></span>API Key Required</span>'
-
-    cands_chip = f'<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:9999px;font-size:0.72rem;font-weight:600;background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;white-space:nowrap;">{candidate_count} Indexed</span>'
-    jd_chip = '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:9999px;font-size:0.72rem;font-weight:600;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;white-space:nowrap;">Active JD</span>' if has_jd else ""
-
     with st.container(key="ts_topbar_box"):
-        col_left, col_status, col_notif, col_profile = st.columns([3.3, 3.6, 1.25, 1.45], vertical_alignment="center")
+        col_left, col_notif, col_profile = st.columns([6.5, 1.3, 1.5], vertical_alignment="center")
 
         with col_left:
             st.markdown(
@@ -56,12 +48,6 @@ def render_app_header(
 </div>
 </div>
 </div>""",
-                unsafe_allow_html=True,
-            )
-
-        with col_status:
-            st.markdown(
-                f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap;">{llm_chip}{cands_chip}{jd_chip}</div>',
                 unsafe_allow_html=True,
             )
 
