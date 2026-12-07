@@ -191,10 +191,13 @@ def get_custom_css(theme_mode: str = "light") -> str:
             margin: 8px 0 !important;
         }
 
-        /* Sidebar Navigation Buttons: 44px height, 5px gap, strictly LEFT aligned */
+        /* Sidebar Navigation Buttons: 36px height, 3px gap, strictly LEFT aligned */
         [data-testid="stSidebar"] .stButton {
             margin: 0 !important;
             width: 100% !important;
+        }
+        [data-testid="stSidebar"] .st-key-nav_btn_Dashboard {
+            margin-top: 8px !important;
         }
         [data-testid="stSidebar"] .stButton > button {
             width: 100% !important;
