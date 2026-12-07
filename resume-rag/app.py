@@ -116,7 +116,7 @@ with st.sidebar:
         "Analytics",
     ]
 
-    st.markdown("<div style='font-size:0.68rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.09em; margin:0.5rem 0 0.3rem 0.35rem;'>MAIN NAVIGATION</div>", unsafe_allow_html=True)
+    st.markdown("<div style='font-size:0.68rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.09em; padding:10px 0 8px 4px; line-height:1.2;'>MAIN NAVIGATION</div>", unsafe_allow_html=True)
 
     for option in primary_nav:
         is_active = st.session_state.nav_selection == option
