@@ -158,6 +158,7 @@ render_app_header(
     api_connected=bool(api_key),
     has_jd=has_active_jd,
     current_page=st.session_state.nav_selection,
+    db_manager=db_manager,
 )
 
 # Route to selected view

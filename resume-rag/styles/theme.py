@@ -78,11 +78,11 @@ def get_custom_css(theme_mode: str = "light") -> str:
 
             /* Layout & Spacing Tokens */
             --ts-sidebar-width: 260px;
-            --ts-top-offset: 18px;
-            --ts-main-px: 28px;
-            --ts-section-gap: 16px;
-            --ts-topbar-height: 60px;
-            --ts-hero-height: 192px;
+            --ts-top-offset: 8px;
+            --ts-main-px: 20px;
+            --ts-section-gap: 12px;
+            --ts-topbar-height: 58px;
+            --ts-hero-height: 184px;
             --ts-nav-item-height: 40px;
             --ts-nav-item-gap: 4px;
             --ts-radius-sm: 8px;
@@ -136,12 +136,6 @@ def get_custom_css(theme_mode: str = "light") -> str:
         [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],
         [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
             gap: var(--ts-section-gap) !important;
-        }
-        [data-testid="stElementContainer"]:has(style) {
-            display: none !important;
-            height: 0 !important;
-            margin: 0 !important;
-            padding: 0 !important;
         }
 
         /* Custom Thin Scrollbars */
@@ -239,7 +233,31 @@ def get_custom_css(theme_mode: str = "light") -> str:
             color: #FFFFFF !important;
         }
 
-        /* ==================== COMPACT TOP NAVIGATION BAR (62px) ==================== */
+        /* ==================== COMPACT TOP NAVIGATION BAR (58px) ==================== */
+        .st-key-ts_topbar_box {
+            background: #FFFFFF !important;
+            border: 1px solid var(--ts-border) !important;
+            border-radius: var(--ts-radius-md) !important;
+            padding: 0.45rem 1.1rem !important;
+            margin: 0 !important;
+            box-shadow: var(--ts-shadow-sm) !important;
+        }
+        .st-key-ts_topbar_box [data-testid="stPopover"] > button {
+            background: #F8FAFC !important;
+            color: #111827 !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 9px !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 0.75rem !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+        }
+        .st-key-ts_topbar_box [data-testid="stPopover"] > button:hover {
+            border-color: #6C4BF4 !important;
+            background: #EEF2FF !important;
+            color: #4F46E5 !important;
+        }
         .ts-topbar {
             background: #FFFFFF;
             border: 1px solid var(--ts-border);
