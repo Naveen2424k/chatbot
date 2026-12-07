@@ -1,5 +1,5 @@
 """
-Top Navigation Bar (with interactive Notifications & Profile popovers) and Hero Banner components.
+Unified Top Workspace Bar with live status indicators, interactive Notifications, and Profile menu.
 """
 import streamlit as st
 from typing import Optional
@@ -17,37 +17,27 @@ _PAGE_DISPLAY_TITLES = {
     "Settings": "System Settings",
 }
 
-_HERO_SVG = """<svg width="160" height="118" viewBox="0 0 180 135" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="92" cy="116" rx="64" ry="11" fill="rgba(167,139,250,0.22)"/>
-<rect x="34" y="22" width="76" height="92" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
-<rect x="46" y="14" width="78" height="94" rx="10" fill="#F8FAFC" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
-<rect x="57" y="27" width="22" height="22" rx="6" fill="#6C4BF4"/>
-<circle cx="68" cy="35" r="4" fill="#FFFFFF"/>
-<path d="M61 45C61 42.2 64.1 40.5 68 40.5C71.9 40.5 75 42.2 75 45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-<rect x="86" y="29" width="28" height="5" rx="2.5" fill="#CBD5E1"/>
-<rect x="86" y="38" width="20" height="4" rx="2" fill="#E2E8F0"/>
-<rect x="57" y="58" width="56" height="5" rx="2.5" fill="#CBD5E1"/>
-<rect x="57" y="68" width="46" height="5" rx="2.5" fill="#E2E8F0"/>
-<rect x="57" y="78" width="52" height="5" rx="2.5" fill="#E2E8F0"/>
-<rect x="57" y="88" width="34" height="5" rx="2.5" fill="#C7D2FE"/>
-<circle cx="122" cy="78" r="22" fill="rgba(108,75,244,0.22)" stroke="#C4B5FD" stroke-width="3.5"/>
-<circle cx="122" cy="78" r="15" fill="rgba(255,255,255,0.16)"/>
-<line x1="138" y1="94" x2="154" y2="110" stroke="#DDD6FE" stroke-width="6" stroke-linecap="round"/>
-</svg>"""
 
-
-def render_top_navbar(
-    current_page: str = "Dashboard",
-    candidate_count: int = 0,
-    api_connected: bool = False,
+def render_app_header(
+    candidate_count: int,
+    api_connected: bool,
     has_jd: bool = False,
+    current_page: str = "Dashboard",
     db_manager: Optional[object] = None,
 ):
-    """Renders the compact white top navigation bar with working Notifications & Profile popovers."""
+    """Renders the unified, compact workspace header bar with live status, alerts, and profile."""
     page_title = _PAGE_DISPLAY_TITLES.get(current_page, current_page)
 
+    if api_connected:
+        llm_chip = '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;font-size:0.73rem;font-weight:600;background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0;"><span style="width:6px;height:6px;border-radius:50%;background:#16A34A;"></span>Gemini Online</span>'
+    else:
+        llm_chip = '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;font-size:0.73rem;font-weight:600;background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA;"><span style="width:6px;height:6px;border-radius:50%;background:#EF4444;"></span>API Key Required</span>'
+
+    cands_chip = f'<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:9999px;font-size:0.73rem;font-weight:600;background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;">{candidate_count} Indexed</span>'
+    jd_chip = '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:9999px;font-size:0.73rem;font-weight:600;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;">Active JD</span>' if has_jd else ""
+
     with st.container(key="ts_topbar_box"):
-        col_left, col_notif, col_profile = st.columns([6.2, 1.35, 1.45], vertical_alignment="center")
+        col_left, col_status, col_notif, col_profile = st.columns([4.0, 2.8, 1.3, 1.5], vertical_alignment="center")
 
         with col_left:
             st.markdown(
@@ -60,12 +50,18 @@ def render_top_navbar(
 <div>
 <div class="ts-topbar-title">{page_title}</div>
 <div class="ts-topbar-breadcrumb">
-<span>Home</span>
+<span>TalentSync</span>
 <span>›</span>
 <span style="color:#4F46E5; font-weight:600;">{current_page}</span>
 </div>
 </div>
 </div>""",
+                unsafe_allow_html=True,
+            )
+
+        with col_status:
+            st.markdown(
+                f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;">{llm_chip}{cands_chip}{jd_chip}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -123,47 +119,3 @@ def render_top_navbar(
                     if st.button("Settings", key="prof_goto_set", use_container_width=True):
                         st.session_state.nav_selection = "Settings"
                         st.rerun()
-
-
-def render_app_header(
-    candidate_count: int,
-    api_connected: bool,
-    has_jd: bool = False,
-    current_page: str = "Dashboard",
-    db_manager: Optional[object] = None,
-):
-    """Renders the compact top bar and purple gradient hero banner."""
-    render_top_navbar(
-        current_page=current_page,
-        candidate_count=candidate_count,
-        api_connected=api_connected,
-        has_jd=has_jd,
-        db_manager=db_manager,
-    )
-
-    if api_connected:
-        llm_badge = '<span class="ts-badge ts-badge-success"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;"></span> Gemini 2.5 Flash Connected</span>'
-    else:
-        llm_badge = '<span class="ts-badge ts-badge-danger"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#F87171;"></span> API Key Required</span>'
-
-    jd_badge = '<span class="ts-badge ts-badge-primary">Active JD Loaded</span>' if has_jd else ""
-    cands_badge = f'<span class="ts-badge ts-badge-primary">{candidate_count} Candidates Indexed</span>'
-
-    hero_html = f"""<div class="ts-hero">
-<div class="ts-hero-content">
-<div class="ts-hero-tag-row">
-<span class="ts-hero-pill-tag">AI PLATFORM</span>
-<span class="ts-hero-sub-tag">ChromaDB Vector + SQLite Hybrid</span>
-</div>
-<h1 class="ts-hero-title">TalentSync AI • Recruiter Suite</h1>
-<p class="ts-hero-desc">Intelligent resume ingestion, semantic vector search, ATS scoring &amp; conversational RAG</p>
-<div class="ts-hero-badges">
-{llm_badge}
-{cands_badge}
-{jd_badge}
-</div>
-</div>
-<div class="ts-hero-art">{_HERO_SVG}</div>
-</div>"""
-
-    st.markdown(hero_html, unsafe_allow_html=True)

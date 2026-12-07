@@ -99,9 +99,9 @@ with st.sidebar:
 
     # Dynamic AI Connection Status
     if api_key:
-        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.3); padding:0.42rem 0.75rem; border-radius:8px; font-size:0.74rem; color:#86EFAC; display:flex; align-items:center; gap:0.5rem; margin:0.15rem 0 0.9rem 0; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; box-shadow:0 0 8px #4ADE80;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.3); padding:0.38rem 0.7rem; border-radius:8px; font-size:0.73rem; color:#86EFAC; display:flex; align-items:center; gap:0.45rem; margin:0.15rem 0 0.65rem 0; font-weight:600; white-space:nowrap;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; flex-shrink:0;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.32); padding:0.42rem 0.75rem; border-radius:8px; font-size:0.74rem; color:#FCA5A5; display:flex; align-items:center; gap:0.5rem; margin:0.15rem 0 0.9rem 0; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.32); padding:0.38rem 0.7rem; border-radius:8px; font-size:0.73rem; color:#FCA5A5; display:flex; align-items:center; gap:0.45rem; margin:0.15rem 0 0.65rem 0; font-weight:600; white-space:nowrap;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%; flex-shrink:0;"></span> LLM Offline (Set Key)</div>', unsafe_allow_html=True)
 
     # Primary Navigation Items (Lucide SVG icons applied cleanly via theme.py)
     primary_nav = [
@@ -116,7 +116,7 @@ with st.sidebar:
         "Analytics",
     ]
 
-    st.markdown("<div style='font-size:0.68rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.09em; margin:0.1rem 0 0.35rem 0.35rem;'>MAIN NAVIGATION</div>", unsafe_allow_html=True)
+    st.markdown("<div style='font-size:0.68rem; font-weight:700; color:#818CF8; text-transform:uppercase; letter-spacing:0.09em; margin:0.5rem 0 0.3rem 0.35rem;'>MAIN NAVIGATION</div>", unsafe_allow_html=True)
 
     for option in primary_nav:
         is_active = st.session_state.nav_selection == option

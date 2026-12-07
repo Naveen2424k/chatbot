@@ -77,14 +77,13 @@ def get_custom_css(theme_mode: str = "light") -> str:
             --ts-pill-border: #C7D2FE;
 
             /* Layout & Spacing Tokens */
-            --ts-sidebar-width: 260px;
-            --ts-top-offset: 8px;
-            --ts-main-px: 20px;
-            --ts-section-gap: 12px;
+            --ts-sidebar-width: 264px;
+            --ts-top-offset: 12px;
+            --ts-main-px: 24px;
+            --ts-section-gap: 16px;
             --ts-topbar-height: 58px;
-            --ts-hero-height: 184px;
             --ts-nav-item-height: 36px;
-            --ts-nav-item-gap: 2px;
+            --ts-nav-item-gap: 3px;
             --ts-radius-sm: 8px;
             --ts-radius-md: 12px;
             --ts-radius-lg: 14px;
@@ -155,12 +154,12 @@ def get_custom_css(theme_mode: str = "light") -> str:
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(108, 75, 244, 0.55); }
 
-        /* ==================== DARK NAVY-PURPLE SIDEBAR (260px WHEN EXPANDED) ==================== */
+        /* ==================== DARK NAVY-PURPLE SIDEBAR (264px WHEN EXPANDED) ==================== */
         [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #1C1B3B 0%, #161532 100%) !important;
+            background: linear-gradient(180deg, #181734 0%, #121129 100%) !important;
             border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
         }
-        [data-testid="stSidebar"][aria-expanded="true"] {
+        [data-testid="stSidebar"]:not([aria-expanded="false"]) {
             width: var(--ts-sidebar-width) !important;
             min-width: var(--ts-sidebar-width) !important;
             max-width: var(--ts-sidebar-width) !important;

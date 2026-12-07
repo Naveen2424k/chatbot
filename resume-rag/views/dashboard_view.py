@@ -57,7 +57,8 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
                 df, 
                 x="experience_years", 
                 nbins=8,
-                color_discrete_sequence=["#6C4BF4"],
+                text_auto=True,
+                color_discrete_sequence=["#4F46E5"],
                 labels={"experience_years": "Years of Experience", "count": "Candidates"}
             )
             fig_exp.update_layout(
@@ -66,8 +67,9 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
                 font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=260,
-                xaxis=dict(showgrid=True, gridcolor="#E2E8F0"),
-                yaxis=dict(showgrid=True, gridcolor="#E2E8F0")
+                bargap=0.3,
+                xaxis=dict(showgrid=False),
+                yaxis=dict(showgrid=True, gridcolor="#E2E8F0", dtick=1)
             )
             st.plotly_chart(fig_exp, use_container_width=True)
         else:
@@ -84,8 +86,8 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
                 x="Count", 
                 y="Skill", 
                 orientation="h",
-                color="Count",
-                color_continuous_scale="Purples",
+                text="Count",
+                color_discrete_sequence=["#6C4BF4"],
                 labels={"Count": "Candidates", "Skill": ""}
             )
             fig_skills.update_layout(
@@ -94,8 +96,10 @@ def render_dashboard_view(candidates: List[Dict[str, Any]], db_manager, api_key:
                 font=dict(color="#475569"),
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=260,
+                bargap=0.3,
                 yaxis=dict(autorange="reversed"),
-                coloraxis_showscale=False
+                xaxis=dict(showgrid=True, gridcolor="#E2E8F0", dtick=1),
+                showlegend=False
             )
             st.plotly_chart(fig_skills, use_container_width=True)
         else:
