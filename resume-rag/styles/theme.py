@@ -103,14 +103,25 @@ def get_custom_css(theme_mode: str = "light") -> str:
             font-family: 'JetBrains Mono', monospace !important;
         }
 
-        /* ==================== REMOVE STREAMLIT TOP CHROME & DEFAULT PADDING ==================== */
+        /* ==================== REMOVE STREAMLIT TOP CHROME WHILE PRESERVING SIDEBAR TOGGLE ==================== */
         [data-testid="stHeader"] {
-            height: 0px !important;
-            min-height: 0px !important;
-            padding: 0 !important;
             background: transparent !important;
+            pointer-events: none !important;
+            height: 2.5rem !important;
+            min-height: 0 !important;
         }
-        [data-testid="stToolbar"],
+        [data-testid="stExpandSidebarButton"],
+        [data-testid="stSidebarCollapsedControl"] {
+            pointer-events: auto !important;
+            visibility: visible !important;
+            display: flex !important;
+            background: #FFFFFF !important;
+            color: #111827 !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+        }
+        [data-testid="stToolbarActions"],
         [data-testid="stDecoration"],
         [data-testid="stStatusWidget"],
         [data-testid="stAppDeployButton"],
@@ -144,13 +155,21 @@ def get_custom_css(theme_mode: str = "light") -> str:
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(108, 75, 244, 0.55); }
 
-        /* ==================== DARK NAVY-PURPLE SIDEBAR (260px) ==================== */
+        /* ==================== DARK NAVY-PURPLE SIDEBAR (260px WHEN EXPANDED) ==================== */
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #1C1B3B 0%, #161532 100%) !important;
             border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        [data-testid="stSidebar"][aria-expanded="true"] {
             width: var(--ts-sidebar-width) !important;
             min-width: var(--ts-sidebar-width) !important;
             max-width: var(--ts-sidebar-width) !important;
+        }
+        [data-testid="stSidebar"][aria-expanded="false"] {
+            width: 0px !important;
+            min-width: 0px !important;
+            max-width: 0px !important;
+            border-right: none !important;
         }
         [data-testid="stSidebarHeader"] {
             height: auto !important;
