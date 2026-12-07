@@ -85,23 +85,23 @@ has_active_jd = os.path.exists(active_jd_path) or (
 
 # ----------------- SIDEBAR NAVIGATION -----------------
 with st.sidebar:
-    st.markdown("""<div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.1rem; padding-bottom:0.9rem; border-bottom:1px solid rgba(255,255,255,0.1);">
-<div style="background:linear-gradient(135deg, #6C4BF4 0%, #4F46E5 100%); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(108, 75, 244, 0.45); flex-shrink:0;">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    st.markdown("""<div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem; padding-bottom:0.65rem; border-bottom:1px solid rgba(255,255,255,0.1);">
+<div style="background:linear-gradient(135deg, #6C4BF4 0%, #4F46E5 100%); width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(108, 75, 244, 0.45); flex-shrink:0;">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6ZM18 18H6V17C6 15 10 13.9 12 13.9C14 13.9 18 15 18 17V18Z" fill="white"/>
 </svg>
 </div>
 <div>
-<span style="font-size:1.1rem; font-weight:800; color:#FFFFFF; letter-spacing:-0.02em; display:block; line-height:1.15;">TalentSync AI</span>
-<span style="font-size:0.73rem; color:#A5B4FC; font-weight:500;">Enterprise RAG Suite</span>
+<span style="font-size:1.08rem; font-weight:800; color:#FFFFFF; letter-spacing:-0.02em; display:block; line-height:1.15;">TalentSync AI</span>
+<span style="font-size:0.72rem; color:#A5B4FC; font-weight:500;">Enterprise RAG Suite</span>
 </div>
 </div>""", unsafe_allow_html=True)
 
     # Dynamic AI Connection Status
     if api_key:
-        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.32); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.76rem; color:#86EFAC; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.15rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; box-shadow:0 0 8px #4ADE80;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(22, 163, 74, 0.14); border:1px solid rgba(74, 222, 128, 0.32); padding:0.4rem 0.7rem; border-radius:8px; font-size:0.75rem; color:#86EFAC; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#4ADE80; border-radius:50%; box-shadow:0 0 8px #4ADE80;"></span> Gemini LLM Connected</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.35); padding:0.45rem 0.75rem; border-radius:8px; font-size:0.76rem; color:#FCA5A5; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.15rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(239, 68, 68, 0.14); border:1px solid rgba(248, 113, 113, 0.35); padding:0.4rem 0.7rem; border-radius:8px; font-size:0.75rem; color:#FCA5A5; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; font-weight:600;"><span style="display:inline-block; width:7px; height:7px; background-color:#F87171; border-radius:50%;"></span> LLM Offline (Set API Key)</div>', unsafe_allow_html=True)
 
     # Primary Navigation Items (Lucide SVG icons applied cleanly via theme.py)
     primary_nav = [

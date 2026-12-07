@@ -83,8 +83,8 @@ def get_custom_css(theme_mode: str = "light") -> str:
             --ts-section-gap: 12px;
             --ts-topbar-height: 58px;
             --ts-hero-height: 184px;
-            --ts-nav-item-height: 40px;
-            --ts-nav-item-gap: 4px;
+            --ts-nav-item-height: 36px;
+            --ts-nav-item-gap: 2px;
             --ts-radius-sm: 8px;
             --ts-radius-md: 12px;
             --ts-radius-lg: 14px;

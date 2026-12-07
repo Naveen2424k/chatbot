@@ -87,9 +87,9 @@ def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_man
     # 3. Security, Privacy & Compliance Guidelines
     st.markdown("### 3. Privacy & Security Assurance")
     st.markdown("""
-    - 🔒 **Zero Data Leakage**: Resume files and extracted personally identifiable information (PII) are stored locally in SQLite and ChromaDB.
-    - 🛡️ **Path Traversal Protection**: All uploaded filenames are sanitized with strict regex validation to prevent path escape.
-    - 🔑 **Credential Safety**: Gemini API keys are read from environment variables or masked input fields.
+    - **Zero Data Leakage**: Resume files and extracted personally identifiable information (PII) are stored locally in SQLite and ChromaDB.
+    - **Path Traversal Protection**: All uploaded filenames are sanitized with strict regex validation to prevent path escape.
+    - **Credential Safety**: Gemini API keys are read from environment variables or masked input fields.
     """)
 
     st.markdown("---")
@@ -100,18 +100,27 @@ def render_settings_view(uploads_dir: str, db_path: str, chroma_dir: str, db_man
 
     col_m1, col_m2 = st.columns(2)
     with col_m1:
-        st.markdown("#### Reset Job Description Match Scores")
-        st.caption("Clears all candidate ATS match scores and analysis, allowing you to run clean matches against a new JD.")
-        if st.button("Reset JD Match Scores", type="secondary", use_container_width=True):
+        render_html("""
+        <div class="ts-panel-card" style="min-height:110px;">
+            <h4 style="margin:0 0 0.35rem 0; color:#111827; font-size:1rem;">Reset Job Description Match Scores</h4>
+            <p style="margin:0; font-size:0.84rem; color:#64748B; line-height:1.45;">Clears all candidate ATS match scores and analysis, allowing you to run clean matches against a new JD.</p>
+        </div>
+        """)
+        confirm_jd_reset = st.checkbox("Confirm resetting JD match scores", value=True, key="confirm_jd_reset_cb")
+        if st.button("Reset JD Match Scores", disabled=not confirm_jd_reset, type="secondary", use_container_width=True):
             db_manager.clear_jd_results()
             st.success("JD results cleared.")
             st.rerun()
 
     with col_m2:
-        st.markdown("#### Clear Entire Database & Vector Store")
-        st.caption("Permanently deletes all candidate profiles, vector chunks, and uploaded resume files.")
+        render_html("""
+        <div class="ts-panel-card" style="min-height:110px;">
+            <h4 style="margin:0 0 0.35rem 0; color:#111827; font-size:1rem;">Clear Entire Database &amp; Vector Store</h4>
+            <p style="margin:0; font-size:0.84rem; color:#64748B; line-height:1.45;">Permanently deletes all candidate profiles, vector chunks, and uploaded resume files.</p>
+        </div>
+        """)
         confirm_clear = st.checkbox("I understand this will permanently delete all candidate data", value=False)
-        if st.button("🚨 Clear All Candidate Data", disabled=not confirm_clear, type="primary", use_container_width=True):
+        if st.button("Clear All Candidate Data", disabled=not confirm_clear, type="primary", use_container_width=True):
             db_manager.clear_database()
             if current_api_key:
                 clear_vector_store(current_api_key, chroma_dir)
