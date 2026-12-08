@@ -17,6 +17,19 @@ _PAGE_DISPLAY_TITLES = {
     "Settings": "System Settings",
 }
 
+_PAGE_BREADCRUMB_SECTIONS = {
+    "Dashboard": ("Workspace", "Overview"),
+    "Upload Resumes": ("Pipeline", "Upload Resumes"),
+    "Resume Library": ("Candidates", "Resume Library"),
+    "AI Resume Chatbot": ("Intelligence", "AI Chatbot"),
+    "Candidate Search": ("Candidates", "Search"),
+    "ATS Resume Ranking": ("Evaluation", "ATS Ranking"),
+    "Job Description Matching": ("Evaluation", "JD Matching"),
+    "Candidate Comparison": ("Candidates", "Comparison"),
+    "Analytics": ("Insights", "Analytics"),
+    "Settings": ("System", "Settings"),
+}
+
 
 def render_app_header(
     candidate_count: int,
@@ -27,6 +40,7 @@ def render_app_header(
 ):
     """Renders the unified, compact workspace header bar with live status, alerts, and profile."""
     page_title = _PAGE_DISPLAY_TITLES.get(current_page, current_page)
+    section_name, crumb_name = _PAGE_BREADCRUMB_SECTIONS.get(current_page, ("Workspace", current_page))
 
     with st.container(key="ts_topbar_box"):
         col_left, col_notif, col_profile = st.columns([6.5, 1.3, 1.5], vertical_alignment="center")
@@ -42,9 +56,9 @@ def render_app_header(
 <div>
 <div class="ts-topbar-title">{page_title}</div>
 <div class="ts-topbar-breadcrumb">
-<span>TalentSync</span>
-<span>›</span>
-<span style="color:#4F46E5; font-weight:600;">{current_page}</span>
+<span>{section_name}</span>
+<span style="color:#CBD5E1;">/</span>
+<span style="color:#4F46E5; font-weight:600;">{crumb_name}</span>
 </div>
 </div>
 </div>""",
